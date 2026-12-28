@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RETRO VOICEPRINT 36</title>
+<meta name="description" content="A suitcase computer made of circuit boards. Open the lid and it tells you its name, in its own voice.">
+<style>
+@font-face{font-family:Michroma;src:url(data:font/woff2;base64,@@FONT@@) format("woff2")}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#5a515c;color:#fbf6ee;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+header{display:flex;align-items:flex-start;gap:14px;padding:16px 18px 10px;max-width:1080px;margin:0 auto}
+h1{font:400 clamp(17px,4.1vw,30px)/1.25 Michroma,sans-serif;margin:0;color:#e9c17a;letter-spacing:.01em}
+header p{margin:3px 0 0;font-size:15px;color:#efe6ec;max-width:60ch}header nav{margin-left:auto;display:flex;gap:10px;align-items:center;white-space:nowrap}
+a{color:#ffd68f}
+#replay{background:#2b1a4c;color:#fbf6ee;text-align:center;font-size:14.5px;padding:7px 14px;line-height:1.45}#replay b{color:#ffcf7c;font-weight:600}
+#stage{position:relative}#gl{display:block;width:100%;height:min(62vh,700px);min-height:330px;touch-action:none;cursor:grab;outline:none}
+#views{position:absolute;right:12px;top:12px;display:flex;gap:6px}#views[hidden]{display:none}
+@media(max-width:560px){#gl{height:min(48vh,420px)}#views{top:auto;right:0;left:0;bottom:4px;justify-content:center}header{padding:12px 14px 8px}}
+main{max-width:680px;margin:0 auto;padding:6px 16px 60px;display:flex;flex-direction:column;gap:13px}
+#words{font-size:22px;text-align:center;min-height:36px;letter-spacing:.02em;color:#d9cfd8;overflow-wrap:anywhere;line-height:1.5}#words .now{color:#ffcf7c}
+#st{margin:0;text-align:center;font-size:15px;min-height:24px;color:#eee4ea}
+.r{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+button,input[type=text]{font:inherit;font-size:15px;border:1px solid #8a7b8c;border-radius:9px;background:#463e49;color:#fbf6ee;padding:8px 14px;min-height:42px}
+button{cursor:pointer}button:hover{background:#524957}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #ffcf7c;outline-offset:2px}
+#lid{background:#e2b25e;border-color:#e2b25e;color:#2a1c3c;font-weight:600;min-width:170px}#lid:hover{background:#edc277}
+#lang{min-height:36px;padding:4px 11px;font-size:14px}
+#views button{padding:4px 11px;min-height:36px;font-size:13.5px;background:#463e49cc}
+#say{width:200px;background:#2d2731;font-family:ui-monospace,Menlo,monospace}
+form{margin:0}label{display:flex;gap:8px;align-items:center;font-size:14.5px}input[type=range]{width:120px;accent-color:#e2b25e}input[type=checkbox]{width:18px;height:18px;accent-color:#e2b25e}
+h2{font-size:20px;line-height:1.35;margin:26px 0 0;color:#ffd68f;font-weight:600;text-wrap:balance}main p{margin:0}figure{margin:4px 0 0}figure img{display:block;width:100%;height:auto;border-radius:6px}figcaption{font-size:14px;color:#ded3db;margin-top:6px}
+.sq{position:relative;width:min(300px,78vw);aspect-ratio:1;border:2px solid #e2b25e;margin:4px 0}.sq i{position:absolute;left:0;bottom:0;width:40.8%;height:40.8%;background:#e2b25e}.sq span{position:absolute;right:10px;top:8px;text-align:right;line-height:1.3}.sq em{position:absolute;left:0;bottom:0;width:40.8%;height:40.8%;display:grid;place-content:center;text-align:center;color:#2a1c3c;font-style:normal;font-weight:600;line-height:1.3}
+#flat{max-width:560px;margin:0 auto;padding:12px 14px 0}#flat[hidden]{display:none}#face,#kb{position:relative;background-size:100% 100%;border-radius:8px;overflow:hidden}#face{aspect-ratio:158/103}#kb{aspect-ratio:150.6/100;margin-top:10px}
+#face canvas{position:absolute;image-rendering:auto}#kb button{position:absolute;padding:0;min-height:0;border-radius:5px;border-color:#e2b25e;background:#3c2460;color:#f3cf8c;font-size:clamp(10px,2.6vw,16px)}#kb button.au{background:#dcae5e;color:#2a1c3c}#kb.off{opacity:.45}
+.fl{display:none}.flat .fl{display:block;text-align:center;font-size:14px;margin:8px 14px 0}.flat #stage{padding-bottom:6px}
+</style></head><body>
+<header><div><h1>RETRO VOICEPRINT 36</h1><p data-t="lead"></p></div><nav><a href="https://github.com/harukaappscreate/retro-voiceprint-36">GitHub</a><button id="lang" type="button">日本語</button></nav></header>
+<p id="replay" style="margin:0" data-t="replay"></p>
+<div id="stage"><canvas id="gl" tabindex="-1"></canvas>
+<div id="views" hidden><button data-v="all" data-t="v_all"></button><button data-v="front" data-t="v_front"></button><button data-v="side" data-t="v_side"></button><button data-v="back" data-t="v_back"></button></div>
+<p class="fl" data-t="flat"></p>
+<div id="flat" hidden><div id="face"></div><div id="kb"></div></div></div>
+<noscript><p style="text-align:center;padding:20px">This page needs JavaScript. The pictures in the repository show the same machine.</p></noscript>
+<main>
+<div id="words" aria-live="polite">&nbsp;</div>
+<p id="st"></p>
+<div class="r"><button id="lid" type="button"></button><button id="hello" type="button" data-t="b_hello"></button><button id="birth" type="button" data-t="b_birth"></button><button id="skip" type="button" data-t="b_skip" hidden></button></div>
+<form id="f" class="r"><input id="say" type="text" maxlength="60" value="konnichiwa" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="go" data-t="b_say"></button><button type="button" data-s="merii kurisumasu">merii kurisumasu</button><button type="button" data-s="watashi wa pasokon">watashi wa pasokon</button></form>
+<div class="r"><label><span data-t="l_vol"></span><input id="vol" type="range" min="0" max="1" step=".01" value=".4"></label><label><input id="real" type="checkbox"><span data-t="l_real"></span></label></div>
+<p style="font-size:14.5px;color:#ded3db;text-align:center" data-t="turn"></p>
+<h2 data-t="h_inside"></h2>
+<p data-t="p_inside"></p>
+<div class="sq"><i></i><span><b>48 MiB</b><br><small data-t="s_48"></small></span><em>8 MiB<small data-t="s_8"></small></em></div>
+<p data-t="p_scale"></p>
+<h2 data-t="h_birth"></h2>
+<p data-t="p_birth"></p>
+<h2 data-t="h_boards"></h2>
+<figure><img src="img/boards.jpg" loading="lazy" width="1600" height="1130" alt=""><figcaption data-t="c_boards"></figcaption></figure>
+<h2 data-t="h_true"></h2>
+<p data-t="p_true"></p>
+<p data-t="p_not"></p>
+</main>
+<script>@@APP@@</script></body></html>

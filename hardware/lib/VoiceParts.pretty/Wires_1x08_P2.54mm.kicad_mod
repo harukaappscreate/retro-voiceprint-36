@@ -1,0 +1,102 @@
+(footprint "Wires_1x08_P2.54mm"
+  (version 20221018)
+  (generator pcbnew)
+  (layer "F.Cu")
+  (descr "8 holes for wires, 2.54 mm. The origin is the middle of the row, wire 1 at the left")
+  (attr exclude_from_pos_files exclude_from_bom through_hole)
+  (fp_text reference "REF**"
+    (at 0 -1.2)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp 3b55d2c2-6103-4043-95ab-0fe0dbdeee5c))
+  (fp_text value "Wires_1x08_P2.54mm"
+    (at 0 1.2)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp 25a8e078-4c34-4946-bc54-a9ed15563479))
+  (pad "1" thru_hole rect
+    (at -8.89 0)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (tstamp ec57f609-707a-4a12-b9e9-141e60e9216a))
+  (pad "2" thru_hole circle
+    (at -6.35 0)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (tstamp 241847b7-84a7-4033-87ee-0b4365d62343))
+  (pad "3" thru_hole circle
+    (at -3.81 0)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (tstamp e77add00-bf20-4015-94a9-dd8ea0a84b93))
+  (pad "4" thru_hole circle
+    (at -1.27 0)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (tstamp 5f541005-680a-492d-82af-8f60b1619be1))
+  (pad "5" thru_hole circle
+    (at 1.27 0)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (tstamp f61acd4d-cfb2-4d3f-b43e-3f8ad946399a))
+  (pad "6" thru_hole circle
+    (at 3.81 0)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (tstamp 6c8ff1e4-0375-4661-aaf7-b01ef5f55992))
+  (pad "7" thru_hole circle
+    (at 6.35 0)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (tstamp 8370faf9-2c8e-4dac-9939-03e893da33d3))
+  (pad "8" thru_hole circle
+    (at 8.89 0)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (tstamp 011d1b9d-f1d0-4dd6-9755-c748dc8c6aba))
+  (fp_line
+    (start -10.3 -1.4)
+    (end 10.3 -1.4)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd")
+    (tstamp 2257f33e-5292-4c1a-9114-5b5aab16dfc2))
+  (fp_line
+    (start 10.3 -1.4)
+    (end 10.3 1.4)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd")
+    (tstamp b12d523c-8306-4a76-b88c-3297df68c523))
+  (fp_line
+    (start 10.3 1.4)
+    (end -10.3 1.4)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd")
+    (tstamp e9ff6985-309e-4c88-b7c5-7fb3b2188148))
+  (fp_line
+    (start -10.3 1.4)
+    (end -10.3 -1.4)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd")
+    (tstamp 7f18e7f7-d5df-4daa-8135-333a1b6e3035)))

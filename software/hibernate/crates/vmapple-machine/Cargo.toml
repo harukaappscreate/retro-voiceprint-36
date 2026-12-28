@@ -1,0 +1,10 @@
+[package]
+name = "vmapple-machine"
+description = "Minimal no_std VMAPPLE peripheral model (PL011 UART, GICv3) for XNU Target B"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["haruka_apps"]
+
+[dependencies]
+aarch64-core = { path = "../aarch64-core" }

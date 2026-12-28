@@ -1,0 +1,10 @@
+[package]
+name = "voicebox"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["haruka_apps"]
+description = "What RETRO VOICEPRINT 36 does without a kernel: voice, keys, screen and 36 bars. Knows neither the ESP32 nor a computer"
+
+[build-dependencies]
+cc = "1.2"

@@ -1,0 +1,119 @@
+--- ESP32XNU_LOG_BEGIN ---
+=== esp32-xnu 0.7.0 (XNU 25.5.0) ===
+fw=0.7.0 lz4-PSRAM voice no-SD rst=Some(CoreUsbUart)
+XIP OK va=0x3C840000 227pg (14496KB)
+PSRAM 8192KB bad=0 (763ms)
+MEM cpu=7480B bus=152B meta=31744B hot=384p pool=512p
+Booting XNU 25.5.0 -> voice test...
+Darwin Kernel Version 25.5.0: Fri Dec 25 04:45:40 UTC 2026; haruka_apps:xnu-12377.121.6/RELEASE_ARM64_VMAPPLE
+pmap_startup() init/release time: 5604 microsec
+vm_page_bootstrap: 2072 free pages, 936 wired pages
+CHK 5M OK pc=0xFFFFFE000743CCE4 chk=0xEF9183DC22471D36 178708 ips fiq=0 p=115+0 out=0 in=0
+CHK 10M OK pc=0xFFFFFE000743B0C8 chk=0xD5A138C39301B25A 183233 ips fiq=0 p=115+0 out=0 in=0
+CHK 15M OK pc=0xFFFFFE000743CDEC chk=0x57E10B82075D161C 184850 ips fiq=0 p=115+0 out=0 in=0
+CHK 20M OK pc=0xFFFFFE000743CCC4 chk=0x0F8F724CD307F217 185628 ips fiq=0 p=115+0 out=0 in=0
+CHK 25M OK pc=0xFFFFFE000743CFD8 chk=0x08ECBED7D67FAD88 186098 ips fiq=0 p=115+0 out=0 in=0
+CHK 30M OK pc=0xFFFFFE000743CD80 chk=0x9E23D0A4E7EC4A4F 186412 ips fiq=0 p=115+0 out=0 in=0
+VM bootstrap: 73 maps, 256 entries and 64 nodes available
+Maximum number of VM swap files: 100
+vm: "vm_compressor_mode" is 4
+VM bootstrap done: 71 maps, 235 entries and 60 nodes left
+CHK 35M OK pc=0xFFFFFE0007B0F394 chk=0x479C9B8E3039E709 185094 ips fiq=0 p=161+0 out=0 in=0
+CHK 40M OK pc=0xFFFFFE0007B0EFE8 chk=0x545B9BBC9751E726 185352 ips fiq=0 p=162+0 out=0 in=0
+CHK 45M OK pc=0xFFFFFE000743CCF8 chk=0xACF2B4180ADFC135 185489 ips fiq=0 p=163+0 out=0 in=0
+CHK 50M OK pc=0xFFFFFE000743CCC4 chk=0xFCA41226D559EEAB 185083 ips fiq=0 p=179+0 out=0 in=0
+standard timeslicing quantum is 10000 us
+standard background quantum is 2500 us
+CHK 55M OK pc=0xFFFFFE000743CF80 chk=0x7FB95574EF9055E5 184751 ips fiq=0 p=222+0 out=0 in=0
+Log queues configured: slot count: 9, per-slot size: 32768, total size: 294912
+Long logs support configured: size: 16384
+OSLog stream configured: stream: 8192 bytes, cache: 2112 bytes
+Firehose configured: 16 chunks, 8 io pages
+[trap_telemetry] trap_telemetry_init
+mig_table_max_displ = 90 mach_kobj_count = 384
+debug_log_init: Error!! gPanicBase is still not initialized
+CHK 60M OK pc=0xFFFFFE000743CE74 chk=0x2EFBE4D13FA75F02 183728 ips fiq=0 p=303+0 out=0 in=0
+CHK 65M OK pc=0xFFFFFE000743CCE4 chk=0x5EE54F8698392CE1 183880 ips fiq=0 p=315+0 out=0 in=0
+debug_log_init: Error!! gPanicBase is still not initialized
+kdp_core zlib memory 0x8000
+Serial requested, consistent debug disabled or debug boot arg not present, configuring debugging over serial
+iBoot version: 
+iBoot Stage 2 version: 
+CHK 70M OK pc=0xFFFFFE0007B0F308 chk=0x99FE5ED5D0F4BBF5 183473 ips fiq=0 p=354+0 out=0 in=0
+CHK 75M OK pc=0xFFFFFE000743CCC4 chk=0x0052C48FC8359344 183407 ips fiq=0 p=370+0 out=0 in=0
+"name" not a kext
+"RAMDisk" not a kext
+vm: creating swapout thread
+vm: creating swapfile creation thread
+vm: creating swapfile GC thread
+lockdown_mode: error getting state from nvram
+lockdown_mode: lockdown mode in nvram is off
+keepsyms boot arg specified; keeping linkedit segment for symbols.
+CHK 80M OK pc=0xFFFFFE000743CCE4 chk=0x6447699F5E68F094 182660 ips fiq=1 p=384+1 out=15 in=0
+CHK 85M OK pc=0xFFFFFE00073876E0 chk=0x190A5AC3C8505D30 182561 ips fiq=8 p=384+2 out=29 in=0
+IOServicePH::kIOMessageSystemCapabilityChange: will 0xf->0xf
+IOServicePH::systemPowerChange to 0x30
+IOServicePH::kIOMessageSystemCapabilityChange: did 0xf->0xf
+CHK 90M OK pc=0xFFFFFE0007B0EFE4 chk=0x8D69C648FC07704E 181707 ips fiq=25 p=384+3 out=44 in=0
+VMAPPLE: platform expert registered; no SecureRootName handler, so root devices are not authenticated
+Copyright (c) 1982, 1986, 1989, 1991, 1993
+	The Regents of the University of California. All rights reserved.
+
+MAC Framework successfully initialized
+using 256 buffer headers and 256 cluster IO buffer headers
+ktriage_register_subsystem_strings: set subsystem 8 strings
+mbinit: done [0 MB total pool size, (0/0) split]
+New aio workqueue implementation selected
+CHK 95M OK pc=0xFFFFFE0007B0F318 chk=0xE50F7F0934413CD7 180977 ips fiq=37 p=384+3 out=88 in=11
+dlil_init: Waiting for all the create dlil kernel threads to get scheduled at least once.
+dlil_init: All the created dlil kernel threads have been scheduled at least once. Proceeding.
+CHK 100M OK pc=0xFFFFFE000743CD4C chk=0xBFBAFB92E6DA6795 180926 ips fiq=45 p=384+2 out=113 in=15
+CHK 105M OK pc=0xFFFFFE000743CF0C chk=0x020A1E2FC4192644 180236 ips fiq=53 p=384+9 out=149 in=16
+CHK 110M OK pc=0xFFFFFE0007B0EBDC chk=0x848854206495F982 179559 ips fiq=60 p=384+12 out=196 in=16
+CHK 115M OK pc=0xFFFFFE0007B0EFC8 chk=0x4A39A7B62D337819 178762 ips fiq=68 p=384+12 out=206 in=16
+ifnet_attach: All kernel threads created for interface lo0 have been scheduled at least once. Proceeding.
+ifnet_attach: Waiting for all kernel threads created for interface gif0 to get scheduled at least once.
+ifnet_attach: All kernel threads created for interface gif0 have been scheduled at least once. Proceeding.
+skip attaching fsw to lo0 using legacy TX model
+ifnet_attach: Waiting for all kernel threads created for interface stf0 to get scheduled at least once.
+ifnet_attach: All kernel threads created for interface stf0 have been scheduled at least once. Proceeding.
+Added memory device md0/rmd0 (01000000/11000000) at <ptr> for 0000000000008000
+BSD root: md0, major 1, minor 0
+spec_open : si_devbsdunit initialized to (0), throttle_mask is (0x0), isssd is (0)
+CHK 120M OK pc=0xFFFFFE000746E274 chk=0xE42B0B67F2DD0DD1 178173 ips fiq=74 p=384+13 out=232 in=24
+vm: initializing swap
+vm: starting swapout thread
+vm: starting swapfile creation thread
+vm: starting swapfile GC thread
+VM Swap Subsystem is ON
+load_init_program: attempting to load /sbin/launchd
+CHK 125M OK pc=0xFFFFFE0007337710 chk=0x72D74B437B56DA5D 176861 ips fiq=85 p=384+25 out=419 in=40
+hello from haruka_apps
+> hello
+hello, haruka_apps. I am Darwin 25.5.0 on ESP32-S3.
+AUDIO #1 OK n=21120 fnv=0x5A83F922
+> help
+commands: hello, help, uname, mem, say <romaji>
+> CHK 130M OK pc=0xFFFFFE0007AA46EC chk=0xB9CCE8101A5128BE 176470 ips fiq=94 p=384+28 out=538 in=95
+uname
+Darwin 25.5.0
+Darwin Kernel Version 25.5.0: Fri Dec 25 04:45:40 UTC 2026; haruka_apps:xnu-12377.121.6/RELEASE_ARM64_VMAPPLE
+> mem
+free: not available
+total: 49152 KiB
+usermem: 23392 KiB
+wired: not available
+> 
+Darwin Kernel Version 25.5.0: Fri Dec 25 04:45:40 UTC 2026; haruka_apps:xnu-12377.121.6/RELEASE_ARM64_VMAPPLE
+vm_page_bootstrap: 2072 free pages, 936 wired pages
+Copyright (c) 1982, 1986, 1989, 1991, 1993
+hello from haruka_apps
+INSNS=131580007 (PC match) CHK=26/26 OK
+FINAL pc=0xFFFFFE0007A708D4 chk=0x8A36AE4A85414201 prompts=5 rx=21
+EMU=747467ms (176034 insns/s)
+WALL=750140ms (175407 insns/s)
+MEM pk=415/512p h=384 c=31p (489KB)
+SW evict=545 (z=200 fl=3 cmp=342 raw=0) reload=102 (z=6 fl=0 dec=96 raw=0) compact=0 verify_ok=96 cow=130 z=697
+IO r=3702 w=3656 tx=3646B cmp=0
+PASS -> INTERACTIVE
+--- ESP32XNU_LOG_END ---

@@ -1,0 +1,6 @@
+[workspace]
+resolver = "2"
+members = ["crates/aarch64-core", "crates/vmapple-machine", "runner"]
+[profile.release]
+opt-level = 3
+debug = false

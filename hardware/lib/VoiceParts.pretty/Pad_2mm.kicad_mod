@@ -1,0 +1,36 @@
+(footprint "Pad_2mm"
+  (version 20221018)
+  (generator pcbnew)
+  (layer "F.Cu")
+  (descr "Round pad to touch with a wire, 2 mm")
+  (attr exclude_from_pos_files exclude_from_bom)
+  (fp_text reference "REF**"
+    (at 0 -1.2)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp 6868d91d-937f-4a19-93e7-5c178af34e81))
+  (fp_text value "Pad_2mm"
+    (at 0 1.2)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp 63d45566-fb46-4844-bd71-435fd3cca141))
+  (pad "1" smd circle
+    (at 0 0)
+    (size 2 2)
+    (layers "F.Cu" "F.Mask")
+    (tstamp a700bc19-bafe-4860-84f8-5bd63f658226))
+  (fp_circle
+    (center 0 0)
+    (end 1.25 0)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (fill none)
+    (layer "F.CrtYd")
+    (tstamp 44a15d89-8f61-4037-9d50-c5f76eb1135c)))

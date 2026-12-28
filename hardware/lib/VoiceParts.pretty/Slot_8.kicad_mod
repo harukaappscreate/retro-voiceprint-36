@@ -1,0 +1,28 @@
+(footprint "Slot_8"
+  (version 20221018)
+  (generator pcbnew)
+  (layer "F.Cu")
+  (descr "Plated slot 9.3 x 1.9 mm for a tab of 8 mm, gold on both sides")
+  (attr board_only exclude_from_pos_files exclude_from_bom)
+  (fp_text reference "REF**"
+    (at 0 -1.2)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp 3dbc0fae-1a04-4b87-98b2-d451f4e0b933))
+  (fp_text value "Slot_8"
+    (at 0 1.2)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp 56a75a13-a7aa-4881-8c74-0748a554808c))
+  (pad "1" thru_hole oval
+    (at 0 0)
+    (size 11 3.6)
+    (drill oval 9.3 1.9)
+    (layers "*.Cu" "*.Mask")
+    (tstamp 5c9a20d0-09e6-4bde-868d-1d4286f0c9d5)))

@@ -1,0 +1,28 @@
+(footprint "Hole_M3"
+  (version 20221018)
+  (generator pcbnew)
+  (layer "F.Cu")
+  (descr "Hole for an M3 screw, no copper")
+  (attr board_only exclude_from_pos_files exclude_from_bom)
+  (fp_text reference "REF**"
+    (at 0 -1.2)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp d2d9b077-eef3-4cf2-8aae-de79ab0ff0f8))
+  (fp_text value "Hole_M3"
+    (at 0 1.2)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp 93609100-9162-4a6f-8f8a-fcb2b18673f7))
+  (pad "" np_thru_hole circle
+    (at 0 0)
+    (size 3.2 3.2)
+    (drill 3.2)
+    (layers "*.Cu" "*.Mask")
+    (tstamp 5f0cd61b-1f87-40a8-aa7b-12635ee66b05)))

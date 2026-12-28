@@ -1,0 +1,21 @@
+RETRO VOICEPRINT 36 - what to write in the order (rev 0.1, 2026-12-28)
+
+Two orders. One machine needs one sheet A and one sheet B.
+
+SHEET A   170.4 x 388 mm, four boards with parts on ONE side
+   2 layers, FR-4, 1.6 mm, 1 oz.  Solder mask: purple, both sides.  Print: white, both sides.  Surface: ENIG (immersion gold).
+   Panel by customer: 4 different boards, held by 19 bridges with 0.5 mm holes, 0.35 mm between two holes.
+   Smallest line 0.15 mm, smallest gap 0.15 mm.  Smallest hole 0.2 mm in a 0.5 mm pad.
+   Parts: 229 pieces, 26 kinds, all on the front. Positions in millimetres, the origin is the lower left corner of the sheet, y up.
+   J4 (upright USB-C): its legs end inside the 1.6 mm board. Please put enough paste on the four plated slots, or solder them by hand.
+   RV1 (volume) goes through the board.
+   NOT put in by the factory: display, loudspeaker, flat cable, the 14 pins (J5, J6), the 8 wires (J7, J8), magnets.
+
+SHEET B   229.6 x 308.4 mm, 44 pieces of the case, NO parts
+   2 layers, FR-4, 1.6 mm, 1 oz.  Purple, white print, ENIG.  Panel by customer: 44 pieces of the case (41 different ones), held by 74 bridges.
+   24 plated slots 1.9 mm wide: please keep them open and gold. The tabs of the other pieces are soldered into them.
+
+THE 36 WINDOWS on the board with the long bars (sheet A, lower end): NO copper, NO solder mask and NO print there, on both sides.
+   This is on purpose. Light shines through the bare glass fibre. Please do not fill them.
+
+The large gold areas on both sheets are on purpose, too.

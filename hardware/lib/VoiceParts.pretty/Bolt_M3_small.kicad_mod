@@ -1,0 +1,28 @@
+(footprint "Bolt_M3_small"
+  (version 20221018)
+  (generator pcbnew)
+  (layer "F.Cu")
+  (descr "Hole for an M3 screw with a smaller gold ring on both sides")
+  (attr board_only exclude_from_pos_files exclude_from_bom)
+  (fp_text reference "REF**"
+    (at 0 -1.2)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp 6421fa42-956b-4ea5-8bab-d3da50cf4c3e))
+  (fp_text value "Bolt_M3_small"
+    (at 0 1.2)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp cb05e184-2ebd-40e9-ada9-57501e0ce20f))
+  (pad "1" thru_hole circle
+    (at 0 0)
+    (size 5 5)
+    (drill 3.2)
+    (layers "*.Cu" "*.Mask")
+    (tstamp d0cf2227-3b7a-40a5-9366-14b5fa588880)))

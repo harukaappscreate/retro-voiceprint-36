@@ -1,0 +1,3786 @@
+[
+{
+"ref": "C1",
+"board": "front",
+"value": "1u",
+"fp": "C_0603_1608Metric",
+"x": 9.7,
+"y": 83.4,
+"rot": 270.0,
+"height": 0.9,
+"body": [
+9.3,
+82.6,
+10.1,
+84.2
+]
+},
+{
+"ref": "C2",
+"board": "front",
+"value": "10u",
+"fp": "C_0805_2012Metric",
+"x": 52.2,
+"y": 56.8,
+"rot": 90.0,
+"height": 1.4,
+"body": [
+51.57,
+55.8,
+52.83,
+57.8
+]
+},
+{
+"ref": "C3",
+"board": "front",
+"value": "100n",
+"fp": "C_0603_1608Metric",
+"x": 54.0,
+"y": 57.6,
+"rot": 90.0,
+"height": 0.9,
+"body": [
+53.6,
+56.8,
+54.4,
+58.4
+]
+},
+{
+"ref": "C4",
+"board": "front",
+"value": "10u",
+"fp": "C_0805_2012Metric",
+"x": 9.7,
+"y": 86.9,
+"rot": 90.0,
+"height": 1.4,
+"body": [
+9.07,
+85.9,
+10.33,
+87.9
+]
+},
+{
+"ref": "C5",
+"board": "front",
+"value": "100n",
+"fp": "C_0603_1608Metric",
+"x": 12.0,
+"y": 86.7,
+"rot": 90.0,
+"height": 0.9,
+"body": [
+11.6,
+85.9,
+12.4,
+87.5
+]
+},
+{
+"ref": "C6",
+"board": "front",
+"value": "100n",
+"fp": "C_0603_1608Metric",
+"x": 7.6,
+"y": 71.6,
+"rot": 0.0,
+"height": 0.9,
+"body": [
+6.8,
+71.2,
+8.4,
+72.0
+]
+},
+{
+"ref": "C7",
+"board": "front",
+"value": "100n",
+"fp": "C_0603_1608Metric",
+"x": 67.6,
+"y": 95.5,
+"rot": 90.0,
+"height": 0.9,
+"body": [
+67.2,
+94.7,
+68.0,
+96.3
+]
+},
+{
+"ref": "C8",
+"board": "lid",
+"value": "100n",
+"fp": "C_0603_1608Metric",
+"x": -40.4,
+"y": 85.5,
+"rot": 90.0,
+"height": 0.9,
+"body": [
+-40.8,
+84.7,
+-40.0,
+86.3
+]
+},
+{
+"ref": "C9",
+"board": "lid",
+"value": "100n",
+"fp": "C_0603_1608Metric",
+"x": 27.6,
+"y": 85.5,
+"rot": 90.0,
+"height": 0.9,
+"body": [
+27.2,
+84.7,
+28.0,
+86.3
+]
+},
+{
+"ref": "C20",
+"board": "voice",
+"value": "100n",
+"fp": "C_0603_1608Metric",
+"x": 22.0,
+"y": 58.6,
+"rot": 0.0,
+"height": 0.9,
+"body": [
+21.2,
+58.2,
+22.8,
+59.0
+]
+},
+{
+"ref": "C21",
+"board": "voice",
+"value": "1u",
+"fp": "C_0603_1608Metric",
+"x": 20.6,
+"y": 47.6,
+"rot": 0.0,
+"height": 0.9,
+"body": [
+19.8,
+47.2,
+21.4,
+48.0
+]
+},
+{
+"ref": "C22",
+"board": "voice",
+"value": "100n",
+"fp": "C_0603_1608Metric",
+"x": 20.6,
+"y": 49.4,
+"rot": 0.0,
+"height": 0.9,
+"body": [
+19.8,
+49.0,
+21.4,
+49.8
+]
+},
+{
+"ref": "C23",
+"board": "voice",
+"value": "100n",
+"fp": "C_0603_1608Metric",
+"x": 19.4,
+"y": 86.4,
+"rot": 0.0,
+"height": 0.9,
+"body": [
+18.6,
+86.0,
+20.2,
+86.8
+]
+},
+{
+"ref": "C24",
+"board": "voice",
+"value": "10u",
+"fp": "C_0805_2012Metric",
+"x": 19.6,
+"y": 88.8,
+"rot": 0.0,
+"height": 1.4,
+"body": [
+18.6,
+88.17,
+20.6,
+89.43
+]
+},
+{
+"ref": "C30",
+"board": "back",
+"value": "1u",
+"fp": "C_0603_1608Metric",
+"x": -50.2,
+"y": 58.4,
+"rot": 90.0,
+"height": 0.9,
+"body": [
+-50.6,
+57.6,
+-49.8,
+59.2
+]
+},
+{
+"ref": "C31",
+"board": "back",
+"value": "10u",
+"fp": "C_0805_2012Metric",
+"x": -41.4,
+"y": 58.4,
+"rot": 90.0,
+"height": 1.4,
+"body": [
+-42.03,
+57.4,
+-40.78,
+59.4
+]
+},
+{
+"ref": "D1",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -70.0,
+"y": 18.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-70.4,
+17.7,
+-69.6,
+19.3
+]
+},
+{
+"ref": "D2",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -70.0,
+"y": 22.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-70.4,
+21.7,
+-69.6,
+23.3
+]
+},
+{
+"ref": "D3",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -70.0,
+"y": 26.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-70.4,
+25.7,
+-69.6,
+27.3
+]
+},
+{
+"ref": "D4",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -70.0,
+"y": 30.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-70.4,
+29.7,
+-69.6,
+31.3
+]
+},
+{
+"ref": "D5",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -70.0,
+"y": 34.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-70.4,
+33.7,
+-69.6,
+35.3
+]
+},
+{
+"ref": "D6",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -66.0,
+"y": 18.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-66.4,
+17.7,
+-65.6,
+19.3
+]
+},
+{
+"ref": "D7",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -66.0,
+"y": 22.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-66.4,
+21.7,
+-65.6,
+23.3
+]
+},
+{
+"ref": "D8",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -66.0,
+"y": 26.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-66.4,
+25.7,
+-65.6,
+27.3
+]
+},
+{
+"ref": "D9",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -66.0,
+"y": 30.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-66.4,
+29.7,
+-65.6,
+31.3
+]
+},
+{
+"ref": "D10",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -66.0,
+"y": 34.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-66.4,
+33.7,
+-65.6,
+35.3
+]
+},
+{
+"ref": "D11",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -62.0,
+"y": 20.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-62.4,
+19.7,
+-61.6,
+21.3
+]
+},
+{
+"ref": "D12",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -62.0,
+"y": 24.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-62.4,
+23.7,
+-61.6,
+25.3
+]
+},
+{
+"ref": "D13",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -62.0,
+"y": 28.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-62.4,
+27.7,
+-61.6,
+29.3
+]
+},
+{
+"ref": "D14",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -62.0,
+"y": 32.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-62.4,
+31.7,
+-61.6,
+33.3
+]
+},
+{
+"ref": "D15",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -58.0,
+"y": 20.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-58.4,
+19.7,
+-57.6,
+21.3
+]
+},
+{
+"ref": "D16",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -58.0,
+"y": 24.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-58.4,
+23.7,
+-57.6,
+25.3
+]
+},
+{
+"ref": "D17",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -58.0,
+"y": 28.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-58.4,
+27.7,
+-57.6,
+29.3
+]
+},
+{
+"ref": "D18",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -58.0,
+"y": 32.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-58.4,
+31.7,
+-57.6,
+33.3
+]
+},
+{
+"ref": "D19",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -54.0,
+"y": 20.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-54.4,
+19.7,
+-53.6,
+21.3
+]
+},
+{
+"ref": "D20",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -54.0,
+"y": 24.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-54.4,
+23.7,
+-53.6,
+25.3
+]
+},
+{
+"ref": "D21",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -54.0,
+"y": 28.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-54.4,
+27.7,
+-53.6,
+29.3
+]
+},
+{
+"ref": "D22",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -54.0,
+"y": 32.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-54.4,
+31.7,
+-53.6,
+33.3
+]
+},
+{
+"ref": "D23",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -50.0,
+"y": 20.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-50.4,
+19.7,
+-49.6,
+21.3
+]
+},
+{
+"ref": "D24",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -50.0,
+"y": 24.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-50.4,
+23.7,
+-49.6,
+25.3
+]
+},
+{
+"ref": "D25",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -50.0,
+"y": 28.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-50.4,
+27.7,
+-49.6,
+29.3
+]
+},
+{
+"ref": "D26",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -50.0,
+"y": 32.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-50.4,
+31.7,
+-49.6,
+33.3
+]
+},
+{
+"ref": "D27",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -46.0,
+"y": 24.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-46.4,
+23.7,
+-45.6,
+25.3
+]
+},
+{
+"ref": "D28",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -46.0,
+"y": 28.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-46.4,
+27.7,
+-45.6,
+29.3
+]
+},
+{
+"ref": "D29",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -42.0,
+"y": 26.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-42.4,
+25.7,
+-41.6,
+27.3
+]
+},
+{
+"ref": "D30",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -38.0,
+"y": 12.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-38.4,
+11.7,
+-37.6,
+13.3
+]
+},
+{
+"ref": "D31",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -38.0,
+"y": 16.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-38.4,
+15.7,
+-37.6,
+17.3
+]
+},
+{
+"ref": "D32",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -38.0,
+"y": 20.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-38.4,
+19.7,
+-37.6,
+21.3
+]
+},
+{
+"ref": "D33",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -38.0,
+"y": 24.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-38.4,
+23.7,
+-37.6,
+25.3
+]
+},
+{
+"ref": "D34",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -38.0,
+"y": 28.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-38.4,
+27.7,
+-37.6,
+29.3
+]
+},
+{
+"ref": "D35",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -38.0,
+"y": 32.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-38.4,
+31.7,
+-37.6,
+33.3
+]
+},
+{
+"ref": "D36",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -38.0,
+"y": 36.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-38.4,
+35.7,
+-37.6,
+37.3
+]
+},
+{
+"ref": "D37",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -38.0,
+"y": 40.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-38.4,
+39.7,
+-37.6,
+41.3
+]
+},
+{
+"ref": "D38",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -34.0,
+"y": 16.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-34.4,
+15.7,
+-33.6,
+17.3
+]
+},
+{
+"ref": "D39",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -34.0,
+"y": 20.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-34.4,
+19.7,
+-33.6,
+21.3
+]
+},
+{
+"ref": "D40",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -34.0,
+"y": 24.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-34.4,
+23.7,
+-33.6,
+25.3
+]
+},
+{
+"ref": "D41",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -34.0,
+"y": 28.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-34.4,
+27.7,
+-33.6,
+29.3
+]
+},
+{
+"ref": "D42",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -34.0,
+"y": 32.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-34.4,
+31.7,
+-33.6,
+33.3
+]
+},
+{
+"ref": "D43",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -34.0,
+"y": 36.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-34.4,
+35.7,
+-33.6,
+37.3
+]
+},
+{
+"ref": "D44",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -30.0,
+"y": 20.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-30.4,
+19.7,
+-29.6,
+21.3
+]
+},
+{
+"ref": "D45",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -30.0,
+"y": 24.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-30.4,
+23.7,
+-29.6,
+25.3
+]
+},
+{
+"ref": "D46",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -30.0,
+"y": 28.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-30.4,
+27.7,
+-29.6,
+29.3
+]
+},
+{
+"ref": "D47",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -30.0,
+"y": 32.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-30.4,
+31.7,
+-29.6,
+33.3
+]
+},
+{
+"ref": "D48",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -26.0,
+"y": 22.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-26.4,
+21.7,
+-25.6,
+23.3
+]
+},
+{
+"ref": "D49",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -26.0,
+"y": 26.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-26.4,
+25.7,
+-25.6,
+27.3
+]
+},
+{
+"ref": "D50",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -26.0,
+"y": 30.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-26.4,
+29.7,
+-25.6,
+31.3
+]
+},
+{
+"ref": "D51",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -22.0,
+"y": 18.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-22.4,
+17.7,
+-21.6,
+19.3
+]
+},
+{
+"ref": "D52",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -22.0,
+"y": 22.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-22.4,
+21.7,
+-21.6,
+23.3
+]
+},
+{
+"ref": "D53",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -22.0,
+"y": 26.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-22.4,
+25.7,
+-21.6,
+27.3
+]
+},
+{
+"ref": "D54",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -22.0,
+"y": 30.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-22.4,
+29.7,
+-21.6,
+31.3
+]
+},
+{
+"ref": "D55",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -22.0,
+"y": 34.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-22.4,
+33.7,
+-21.6,
+35.3
+]
+},
+{
+"ref": "D56",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -18.0,
+"y": 16.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-18.4,
+15.7,
+-17.6,
+17.3
+]
+},
+{
+"ref": "D57",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -18.0,
+"y": 20.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-18.4,
+19.7,
+-17.6,
+21.3
+]
+},
+{
+"ref": "D58",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -18.0,
+"y": 24.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-18.4,
+23.7,
+-17.6,
+25.3
+]
+},
+{
+"ref": "D59",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -18.0,
+"y": 28.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-18.4,
+27.7,
+-17.6,
+29.3
+]
+},
+{
+"ref": "D60",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -18.0,
+"y": 32.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-18.4,
+31.7,
+-17.6,
+33.3
+]
+},
+{
+"ref": "D61",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -18.0,
+"y": 36.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-18.4,
+35.7,
+-17.6,
+37.3
+]
+},
+{
+"ref": "D62",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -14.0,
+"y": 20.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-14.4,
+19.7,
+-13.6,
+21.3
+]
+},
+{
+"ref": "D63",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -14.0,
+"y": 24.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-14.4,
+23.7,
+-13.6,
+25.3
+]
+},
+{
+"ref": "D64",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -14.0,
+"y": 28.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-14.4,
+27.7,
+-13.6,
+29.3
+]
+},
+{
+"ref": "D65",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -14.0,
+"y": 32.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-14.4,
+31.7,
+-13.6,
+33.3
+]
+},
+{
+"ref": "D66",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -10.0,
+"y": 18.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-10.4,
+17.7,
+-9.6,
+19.3
+]
+},
+{
+"ref": "D67",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -10.0,
+"y": 22.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-10.4,
+21.7,
+-9.6,
+23.3
+]
+},
+{
+"ref": "D68",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -10.0,
+"y": 26.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-10.4,
+25.7,
+-9.6,
+27.3
+]
+},
+{
+"ref": "D69",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -10.0,
+"y": 30.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-10.4,
+29.7,
+-9.6,
+31.3
+]
+},
+{
+"ref": "D70",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -10.0,
+"y": 34.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-10.4,
+33.7,
+-9.6,
+35.3
+]
+},
+{
+"ref": "D71",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -6.0,
+"y": 20.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-6.4,
+19.7,
+-5.6,
+21.3
+]
+},
+{
+"ref": "D72",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -6.0,
+"y": 24.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-6.4,
+23.7,
+-5.6,
+25.3
+]
+},
+{
+"ref": "D73",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -6.0,
+"y": 28.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-6.4,
+27.7,
+-5.6,
+29.3
+]
+},
+{
+"ref": "D74",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -6.0,
+"y": 32.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-6.4,
+31.7,
+-5.6,
+33.3
+]
+},
+{
+"ref": "D75",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -2.0,
+"y": 16.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-2.4,
+15.7,
+-1.6,
+17.3
+]
+},
+{
+"ref": "D76",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -2.0,
+"y": 20.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-2.4,
+19.7,
+-1.6,
+21.3
+]
+},
+{
+"ref": "D77",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -2.0,
+"y": 24.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-2.4,
+23.7,
+-1.6,
+25.3
+]
+},
+{
+"ref": "D78",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -2.0,
+"y": 28.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-2.4,
+27.7,
+-1.6,
+29.3
+]
+},
+{
+"ref": "D79",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -2.0,
+"y": 32.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+-2.4,
+31.7,
+-1.6,
+33.3
+]
+},
+{
+"ref": "D80",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": -2.0,
+"y": 36.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+-2.4,
+35.7,
+-1.6,
+37.3
+]
+},
+{
+"ref": "D81",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 2.0,
+"y": 14.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+1.6,
+13.7,
+2.4,
+15.3
+]
+},
+{
+"ref": "D82",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 2.0,
+"y": 18.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+1.6,
+17.7,
+2.4,
+19.3
+]
+},
+{
+"ref": "D83",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 2.0,
+"y": 22.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+1.6,
+21.7,
+2.4,
+23.3
+]
+},
+{
+"ref": "D84",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 2.0,
+"y": 26.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+1.6,
+25.7,
+2.4,
+27.3
+]
+},
+{
+"ref": "D85",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 2.0,
+"y": 30.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+1.6,
+29.7,
+2.4,
+31.3
+]
+},
+{
+"ref": "D86",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 2.0,
+"y": 34.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+1.6,
+33.7,
+2.4,
+35.3
+]
+},
+{
+"ref": "D87",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 2.0,
+"y": 38.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+1.6,
+37.7,
+2.4,
+39.3
+]
+},
+{
+"ref": "D88",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 6.0,
+"y": 18.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+5.6,
+17.7,
+6.4,
+19.3
+]
+},
+{
+"ref": "D89",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 6.0,
+"y": 22.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+5.6,
+21.7,
+6.4,
+23.3
+]
+},
+{
+"ref": "D90",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 6.0,
+"y": 26.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+5.6,
+25.7,
+6.4,
+27.3
+]
+},
+{
+"ref": "D91",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 6.0,
+"y": 30.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+5.6,
+29.7,
+6.4,
+31.3
+]
+},
+{
+"ref": "D92",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 6.0,
+"y": 34.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+5.6,
+33.7,
+6.4,
+35.3
+]
+},
+{
+"ref": "D93",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 10.0,
+"y": 26.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+9.6,
+25.7,
+10.4,
+27.3
+]
+},
+{
+"ref": "D94",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 14.0,
+"y": 26.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+13.6,
+25.7,
+14.4,
+27.3
+]
+},
+{
+"ref": "D95",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 18.0,
+"y": 16.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+17.6,
+15.7,
+18.4,
+17.3
+]
+},
+{
+"ref": "D96",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 18.0,
+"y": 20.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+17.6,
+19.7,
+18.4,
+21.3
+]
+},
+{
+"ref": "D97",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 18.0,
+"y": 24.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+17.6,
+23.7,
+18.4,
+25.3
+]
+},
+{
+"ref": "D98",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 18.0,
+"y": 28.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+17.6,
+27.7,
+18.4,
+29.3
+]
+},
+{
+"ref": "D99",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 18.0,
+"y": 32.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+17.6,
+31.7,
+18.4,
+33.3
+]
+},
+{
+"ref": "D100",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 18.0,
+"y": 36.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+17.6,
+35.7,
+18.4,
+37.3
+]
+},
+{
+"ref": "D101",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 22.0,
+"y": 18.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+21.6,
+17.7,
+22.4,
+19.3
+]
+},
+{
+"ref": "D102",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 22.0,
+"y": 22.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+21.6,
+21.7,
+22.4,
+23.3
+]
+},
+{
+"ref": "D103",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 22.0,
+"y": 26.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+21.6,
+25.7,
+22.4,
+27.3
+]
+},
+{
+"ref": "D104",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 22.0,
+"y": 30.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+21.6,
+29.7,
+22.4,
+31.3
+]
+},
+{
+"ref": "D105",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 22.0,
+"y": 34.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+21.6,
+33.7,
+22.4,
+35.3
+]
+},
+{
+"ref": "D106",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 26.0,
+"y": 22.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+25.6,
+21.7,
+26.4,
+23.3
+]
+},
+{
+"ref": "D107",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 26.0,
+"y": 26.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+25.6,
+25.7,
+26.4,
+27.3
+]
+},
+{
+"ref": "D108",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 26.0,
+"y": 30.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+25.6,
+29.7,
+26.4,
+31.3
+]
+},
+{
+"ref": "D109",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 30.0,
+"y": 18.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+29.6,
+17.7,
+30.4,
+19.3
+]
+},
+{
+"ref": "D110",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 30.0,
+"y": 22.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+29.6,
+21.7,
+30.4,
+23.3
+]
+},
+{
+"ref": "D111",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 30.0,
+"y": 26.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+29.6,
+25.7,
+30.4,
+27.3
+]
+},
+{
+"ref": "D112",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 30.0,
+"y": 30.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+29.6,
+29.7,
+30.4,
+31.3
+]
+},
+{
+"ref": "D113",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 30.0,
+"y": 34.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+29.6,
+33.7,
+30.4,
+35.3
+]
+},
+{
+"ref": "D114",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 34.0,
+"y": 22.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+33.6,
+21.7,
+34.4,
+23.3
+]
+},
+{
+"ref": "D115",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 34.0,
+"y": 26.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+33.6,
+25.7,
+34.4,
+27.3
+]
+},
+{
+"ref": "D116",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 34.0,
+"y": 30.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+33.6,
+29.7,
+34.4,
+31.3
+]
+},
+{
+"ref": "D117",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 38.0,
+"y": 26.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+37.6,
+25.7,
+38.4,
+27.3
+]
+},
+{
+"ref": "D118",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 42.0,
+"y": 20.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+41.6,
+19.7,
+42.4,
+21.3
+]
+},
+{
+"ref": "D119",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 42.0,
+"y": 24.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+41.6,
+23.7,
+42.4,
+25.3
+]
+},
+{
+"ref": "D120",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 42.0,
+"y": 28.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+41.6,
+27.7,
+42.4,
+29.3
+]
+},
+{
+"ref": "D121",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 42.0,
+"y": 32.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+41.6,
+31.7,
+42.4,
+33.3
+]
+},
+{
+"ref": "D122",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 46.0,
+"y": 14.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+45.6,
+13.7,
+46.4,
+15.3
+]
+},
+{
+"ref": "D123",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 46.0,
+"y": 18.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+45.6,
+17.7,
+46.4,
+19.3
+]
+},
+{
+"ref": "D124",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 46.0,
+"y": 22.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+45.6,
+21.7,
+46.4,
+23.3
+]
+},
+{
+"ref": "D125",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 46.0,
+"y": 26.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+45.6,
+25.7,
+46.4,
+27.3
+]
+},
+{
+"ref": "D126",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 46.0,
+"y": 30.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+45.6,
+29.7,
+46.4,
+31.3
+]
+},
+{
+"ref": "D127",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 46.0,
+"y": 34.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+45.6,
+33.7,
+46.4,
+35.3
+]
+},
+{
+"ref": "D128",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 46.0,
+"y": 38.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+45.6,
+37.7,
+46.4,
+39.3
+]
+},
+{
+"ref": "D129",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 50.0,
+"y": 16.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+49.6,
+15.7,
+50.4,
+17.3
+]
+},
+{
+"ref": "D130",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 50.0,
+"y": 20.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+49.6,
+19.7,
+50.4,
+21.3
+]
+},
+{
+"ref": "D131",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 50.0,
+"y": 24.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+49.6,
+23.7,
+50.4,
+25.3
+]
+},
+{
+"ref": "D132",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 50.0,
+"y": 28.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+49.6,
+27.7,
+50.4,
+29.3
+]
+},
+{
+"ref": "D133",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 50.0,
+"y": 32.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+49.6,
+31.7,
+50.4,
+33.3
+]
+},
+{
+"ref": "D134",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 50.0,
+"y": 36.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+49.6,
+35.7,
+50.4,
+37.3
+]
+},
+{
+"ref": "D135",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 54.0,
+"y": 22.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+53.6,
+21.7,
+54.4,
+23.3
+]
+},
+{
+"ref": "D136",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 54.0,
+"y": 26.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+53.6,
+25.7,
+54.4,
+27.3
+]
+},
+{
+"ref": "D137",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 54.0,
+"y": 30.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+53.6,
+29.7,
+54.4,
+31.3
+]
+},
+{
+"ref": "D138",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 58.0,
+"y": 22.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+57.6,
+21.7,
+58.4,
+23.3
+]
+},
+{
+"ref": "D139",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 58.0,
+"y": 26.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+57.6,
+25.7,
+58.4,
+27.3
+]
+},
+{
+"ref": "D140",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 58.0,
+"y": 30.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+57.6,
+29.7,
+58.4,
+31.3
+]
+},
+{
+"ref": "D141",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 62.0,
+"y": 24.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+61.6,
+23.7,
+62.4,
+25.3
+]
+},
+{
+"ref": "D142",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 62.0,
+"y": 28.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+61.6,
+27.7,
+62.4,
+29.3
+]
+},
+{
+"ref": "D143",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 66.0,
+"y": 26.5,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+65.6,
+25.7,
+66.4,
+27.3
+]
+},
+{
+"ref": "D144",
+"board": "voice",
+"value": "amber",
+"fp": "LED_0603_1608Metric",
+"x": 70.0,
+"y": 26.5,
+"rot": 270.0,
+"height": 0.8,
+"body": [
+69.6,
+25.7,
+70.4,
+27.3
+]
+},
+{
+"ref": "D145",
+"board": "back",
+"value": "SMF5.0A",
+"fp": "D_SMF",
+"x": -62.4,
+"y": 45.0,
+"rot": 270.0,
+"height": 1.1,
+"body": [
+-63.3,
+43.6,
+-61.5,
+46.4
+]
+},
+{
+"ref": "F1",
+"board": "back",
+"value": "PTC 1.1A 16V",
+"fp": "Fuse_1812_4532Metric",
+"x": -56.4,
+"y": 45.0,
+"rot": 90.0,
+"height": 1.2,
+"body": [
+-58.0,
+42.75,
+-54.8,
+47.25
+]
+},
+{
+"ref": "J1",
+"board": "front",
+"value": "FFC 6, 1 mm, contacts below",
+"fp": "Wuerth_68610614422_1x06_P1.0mm",
+"x": 0.0,
+"y": 5.0,
+"rot": 0.0,
+"height": 2.6,
+"body": [
+-6.5,
+0.75,
+6.5,
+6.35
+]
+},
+{
+"ref": "J2",
+"board": "voice",
+"value": "Display, contacts 40..1",
+"fp": "Omron_XF2M-4015-1A_1x40-1MP_P0.5mm_Horizontal",
+"x": 30.0,
+"y": 74.5,
+"rot": 270.0,
+"height": 2.0,
+"body": [
+26.78,
+62.75,
+31.68,
+86.25
+]
+},
+{
+"ref": "J3",
+"board": "lid",
+"value": "FFC 6, 1 mm, contacts below",
+"fp": "Wuerth_68610614422_1x06_P1.0mm",
+"x": 0.0,
+"y": 78.6,
+"rot": 180.0,
+"height": 2.6,
+"body": [
+-6.5,
+77.25,
+6.5,
+82.85
+]
+},
+{
+"ref": "J4",
+"board": "back",
+"value": "USB-C, upright",
+"fp": "USB_C_GCT_USB4120-03-C",
+"x": -44.0,
+"y": 36.0,
+"rot": 0.0,
+"height": 6.5,
+"body": [
+-48.47,
+34.42,
+-39.53,
+37.58
+]
+},
+{
+"ref": "J5",
+"board": "front",
+"value": "14 pins to VOICE",
+"fp": "PinHeader_1x14_P2.54mm",
+"x": 50.51,
+"y": 45.6,
+"rot": 0.0,
+"height": 0
+},
+{
+"ref": "J6",
+"board": "voice",
+"value": "14 pins to FRONT",
+"fp": "PinHeader_1x14_P2.54mm",
+"x": 50.51,
+"y": 45.6,
+"rot": 0.0,
+"height": 0
+},
+{
+"ref": "J7",
+"board": "front",
+"value": "8 wires to BACK",
+"fp": "Wires_1x08_P2.54mm",
+"x": 72.7,
+"y": 58.3,
+"rot": 270.0,
+"height": 0
+},
+{
+"ref": "J8",
+"board": "back",
+"value": "8 wires to FRONT",
+"fp": "Wires_1x08_P2.54mm",
+"x": -22.11,
+"y": 62.2,
+"rot": 0.0,
+"height": 0
+},
+{
+"ref": "LS1",
+"board": "front",
+"value": "8R 2W, on wires",
+"fp": "Speaker_Pads",
+"x": 64.4,
+"y": 57.0,
+"rot": 0.0,
+"height": 0
+},
+{
+"ref": "Q1",
+"board": "voice",
+"value": "AO3400A",
+"fp": "SOT-23",
+"x": 19.6,
+"y": 71.4,
+"rot": 0.0,
+"height": 1.12,
+"body": [
+18.95,
+69.95,
+20.25,
+72.85
+]
+},
+{
+"ref": "R1",
+"board": "front",
+"value": "10k",
+"fp": "R_0603_1608Metric",
+"x": 12.0,
+"y": 83.6,
+"rot": 90.0,
+"height": 0.55,
+"body": [
+11.59,
+82.8,
+12.41,
+84.4
+]
+},
+{
+"ref": "R2",
+"board": "front",
+"value": "10k",
+"fp": "R_0603_1608Metric",
+"x": 7.6,
+"y": 69.8,
+"rot": 0.0,
+"height": 0.55,
+"body": [
+6.8,
+69.39,
+8.4,
+70.21
+]
+},
+{
+"ref": "R3",
+"board": "front",
+"value": "10k",
+"fp": "R_0603_1608Metric",
+"x": 7.6,
+"y": 68.0,
+"rot": 0.0,
+"height": 0.55,
+"body": [
+6.8,
+67.59,
+8.4,
+68.41
+]
+},
+{
+"ref": "R4",
+"board": "front",
+"value": "10k",
+"fp": "R_0603_1608Metric",
+"x": 7.3,
+"y": 81.2,
+"rot": 0.0,
+"height": 0.55,
+"body": [
+6.5,
+80.79,
+8.1,
+81.61
+]
+},
+{
+"ref": "R5",
+"board": "front",
+"value": "4.7k",
+"fp": "R_0603_1608Metric",
+"x": 7.6,
+"y": 66.2,
+"rot": 0.0,
+"height": 0.55,
+"body": [
+6.8,
+65.79,
+8.4,
+66.61
+]
+},
+{
+"ref": "R6",
+"board": "front",
+"value": "4.7k",
+"fp": "R_0603_1608Metric",
+"x": 7.6,
+"y": 64.4,
+"rot": 0.0,
+"height": 0.55,
+"body": [
+6.8,
+63.99,
+8.4,
+64.81
+]
+},
+{
+"ref": "R7",
+"board": "front",
+"value": "10k",
+"fp": "R_0603_1608Metric",
+"x": 7.6,
+"y": 62.6,
+"rot": 0.0,
+"height": 0.55,
+"body": [
+6.8,
+62.19,
+8.4,
+63.01
+]
+},
+{
+"ref": "R8",
+"board": "front",
+"value": "10k",
+"fp": "R_0603_1608Metric",
+"x": 7.6,
+"y": 60.8,
+"rot": 0.0,
+"height": 0.55,
+"body": [
+6.8,
+60.39,
+8.4,
+61.21
+]
+},
+{
+"ref": "R9",
+"board": "front",
+"value": "10k",
+"fp": "R_0603_1608Metric",
+"x": 7.6,
+"y": 59.0,
+"rot": 180.0,
+"height": 0.55,
+"body": [
+6.8,
+58.59,
+8.4,
+59.41
+]
+},
+{
+"ref": "R10",
+"board": "front",
+"value": "10k",
+"fp": "R_0603_1608Metric",
+"x": 7.6,
+"y": 57.2,
+"rot": 180.0,
+"height": 0.55,
+"body": [
+6.8,
+56.79,
+8.4,
+57.61
+]
+},
+{
+"ref": "R11",
+"board": "front",
+"value": "10k",
+"fp": "R_0603_1608Metric",
+"x": 7.6,
+"y": 55.4,
+"rot": 180.0,
+"height": 0.55,
+"body": [
+6.8,
+54.99,
+8.4,
+55.81
+]
+},
+{
+"ref": "R20",
+"board": "voice",
+"value": "330R",
+"fp": "R_0603_1608Metric",
+"x": 19.4,
+"y": 79.0,
+"rot": 0.0,
+"height": 0.55,
+"body": [
+18.6,
+78.59,
+20.2,
+79.41
+]
+},
+{
+"ref": "R21",
+"board": "voice",
+"value": "330R",
+"fp": "R_0603_1608Metric",
+"x": 19.4,
+"y": 77.2,
+"rot": 0.0,
+"height": 0.55,
+"body": [
+18.6,
+76.79,
+20.2,
+77.61
+]
+},
+{
+"ref": "R22",
+"board": "voice",
+"value": "330R",
+"fp": "R_0603_1608Metric",
+"x": 19.4,
+"y": 75.4,
+"rot": 0.0,
+"height": 0.55,
+"body": [
+18.6,
+74.99,
+20.2,
+75.81
+]
+},
+{
+"ref": "R23",
+"board": "voice",
+"value": "47k",
+"fp": "R_0603_1608Metric",
+"x": 24.4,
+"y": 49.4,
+"rot": 0.0,
+"height": 0.55,
+"body": [
+23.6,
+48.99,
+25.2,
+49.81
+]
+},
+{
+"ref": "R30",
+"board": "back",
+"value": "5.1k",
+"fp": "R_0603_1608Metric",
+"x": -36.6,
+"y": 40.4,
+"rot": 0.0,
+"height": 0.55,
+"body": [
+-37.4,
+39.99,
+-35.8,
+40.81
+]
+},
+{
+"ref": "R31",
+"board": "back",
+"value": "5.1k",
+"fp": "R_0603_1608Metric",
+"x": -36.6,
+"y": 31.6,
+"rot": 0.0,
+"height": 0.55,
+"body": [
+-37.4,
+31.19,
+-35.8,
+32.01
+]
+},
+{
+"ref": "RV1",
+"board": "back",
+"value": "VOLUME 10k",
+"fp": "Bourns_PTV09A-4",
+"x": -22.5,
+"y": 43.0,
+"rot": 270.0,
+"height": 6.8,
+"body": [
+-24.85,
+30.0,
+-15.15,
+42.0
+]
+},
+{
+"ref": "SW1",
+"board": "lid",
+"value": "Q",
+"fp": "SW_Wuerth_430182050816",
+"x": -55.8,
+"y": 67.4,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+-58.8,
+64.4,
+-52.8,
+70.4
+]
+},
+{
+"ref": "SW2",
+"board": "lid",
+"value": "W",
+"fp": "SW_Wuerth_430182050816",
+"x": -43.4,
+"y": 67.4,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+-46.4,
+64.4,
+-40.4,
+70.4
+]
+},
+{
+"ref": "SW3",
+"board": "lid",
+"value": "E",
+"fp": "SW_Wuerth_430182050816",
+"x": -31.0,
+"y": 67.4,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+-34.0,
+64.4,
+-28.0,
+70.4
+]
+},
+{
+"ref": "SW4",
+"board": "lid",
+"value": "R",
+"fp": "SW_Wuerth_430182050816",
+"x": -18.6,
+"y": 67.4,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+-21.6,
+64.4,
+-15.6,
+70.4
+]
+},
+{
+"ref": "SW5",
+"board": "lid",
+"value": "T",
+"fp": "SW_Wuerth_430182050816",
+"x": -6.2,
+"y": 67.4,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+-9.2,
+64.4,
+-3.2,
+70.4
+]
+},
+{
+"ref": "SW6",
+"board": "lid",
+"value": "Y",
+"fp": "SW_Wuerth_430182050816",
+"x": 6.2,
+"y": 67.4,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+3.2,
+64.4,
+9.2,
+70.4
+]
+},
+{
+"ref": "SW7",
+"board": "lid",
+"value": "U",
+"fp": "SW_Wuerth_430182050816",
+"x": 18.6,
+"y": 67.4,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+15.6,
+64.4,
+21.6,
+70.4
+]
+},
+{
+"ref": "SW8",
+"board": "lid",
+"value": "I",
+"fp": "SW_Wuerth_430182050816",
+"x": 31.0,
+"y": 67.4,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+28.0,
+64.4,
+34.0,
+70.4
+]
+},
+{
+"ref": "SW9",
+"board": "lid",
+"value": "O",
+"fp": "SW_Wuerth_430182050816",
+"x": 43.4,
+"y": 67.4,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+40.4,
+64.4,
+46.4,
+70.4
+]
+},
+{
+"ref": "SW10",
+"board": "lid",
+"value": "P",
+"fp": "SW_Wuerth_430182050816",
+"x": 55.8,
+"y": 67.4,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+52.8,
+64.4,
+58.8,
+70.4
+]
+},
+{
+"ref": "SW11",
+"board": "lid",
+"value": "A",
+"fp": "SW_Wuerth_430182050816",
+"x": -55.8,
+"y": 55.0,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+-58.8,
+52.0,
+-52.8,
+58.0
+]
+},
+{
+"ref": "SW12",
+"board": "lid",
+"value": "S",
+"fp": "SW_Wuerth_430182050816",
+"x": -43.4,
+"y": 55.0,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+-46.4,
+52.0,
+-40.4,
+58.0
+]
+},
+{
+"ref": "SW13",
+"board": "lid",
+"value": "D",
+"fp": "SW_Wuerth_430182050816",
+"x": -31.0,
+"y": 55.0,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+-34.0,
+52.0,
+-28.0,
+58.0
+]
+},
+{
+"ref": "SW14",
+"board": "lid",
+"value": "F",
+"fp": "SW_Wuerth_430182050816",
+"x": -18.6,
+"y": 55.0,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+-21.6,
+52.0,
+-15.6,
+58.0
+]
+},
+{
+"ref": "SW15",
+"board": "lid",
+"value": "G",
+"fp": "SW_Wuerth_430182050816",
+"x": -6.2,
+"y": 55.0,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+-9.2,
+52.0,
+-3.2,
+58.0
+]
+},
+{
+"ref": "SW16",
+"board": "lid",
+"value": "H",
+"fp": "SW_Wuerth_430182050816",
+"x": 6.2,
+"y": 55.0,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+3.2,
+52.0,
+9.2,
+58.0
+]
+},
+{
+"ref": "SW17",
+"board": "lid",
+"value": "J",
+"fp": "SW_Wuerth_430182050816",
+"x": 18.6,
+"y": 55.0,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+15.6,
+52.0,
+21.6,
+58.0
+]
+},
+{
+"ref": "SW18",
+"board": "lid",
+"value": "K",
+"fp": "SW_Wuerth_430182050816",
+"x": 31.0,
+"y": 55.0,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+28.0,
+52.0,
+34.0,
+58.0
+]
+},
+{
+"ref": "SW19",
+"board": "lid",
+"value": "L",
+"fp": "SW_Wuerth_430182050816",
+"x": 43.4,
+"y": 55.0,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+40.4,
+52.0,
+46.4,
+58.0
+]
+},
+{
+"ref": "SW20",
+"board": "lid",
+"value": "BACKSPACE",
+"fp": "SW_Wuerth_430182050816",
+"x": 55.8,
+"y": 55.0,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+52.8,
+52.0,
+58.8,
+58.0
+]
+},
+{
+"ref": "SW21",
+"board": "lid",
+"value": "Z",
+"fp": "SW_Wuerth_430182050816",
+"x": -55.8,
+"y": 42.6,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+-58.8,
+39.6,
+-52.8,
+45.6
+]
+},
+{
+"ref": "SW22",
+"board": "lid",
+"value": "X",
+"fp": "SW_Wuerth_430182050816",
+"x": -43.4,
+"y": 42.6,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+-46.4,
+39.6,
+-40.4,
+45.6
+]
+},
+{
+"ref": "SW23",
+"board": "lid",
+"value": "C",
+"fp": "SW_Wuerth_430182050816",
+"x": -31.0,
+"y": 42.6,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+-34.0,
+39.6,
+-28.0,
+45.6
+]
+},
+{
+"ref": "SW24",
+"board": "lid",
+"value": "V",
+"fp": "SW_Wuerth_430182050816",
+"x": -18.6,
+"y": 42.6,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+-21.6,
+39.6,
+-15.6,
+45.6
+]
+},
+{
+"ref": "SW25",
+"board": "lid",
+"value": "B",
+"fp": "SW_Wuerth_430182050816",
+"x": -6.2,
+"y": 42.6,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+-9.2,
+39.6,
+-3.2,
+45.6
+]
+},
+{
+"ref": "SW26",
+"board": "lid",
+"value": "N",
+"fp": "SW_Wuerth_430182050816",
+"x": 6.2,
+"y": 42.6,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+3.2,
+39.6,
+9.2,
+45.6
+]
+},
+{
+"ref": "SW27",
+"board": "lid",
+"value": "M",
+"fp": "SW_Wuerth_430182050816",
+"x": 18.6,
+"y": 42.6,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+15.6,
+39.6,
+21.6,
+45.6
+]
+},
+{
+"ref": "SW28",
+"board": "lid",
+"value": ",",
+"fp": "SW_Wuerth_430182050816",
+"x": 31.0,
+"y": 42.6,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+28.0,
+39.6,
+34.0,
+45.6
+]
+},
+{
+"ref": "SW29",
+"board": "lid",
+"value": ".",
+"fp": "SW_Wuerth_430182050816",
+"x": 43.4,
+"y": 42.6,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+40.4,
+39.6,
+46.4,
+45.6
+]
+},
+{
+"ref": "SW30",
+"board": "lid",
+"value": "ENTER",
+"fp": "SW_Wuerth_430182050816",
+"x": 55.8,
+"y": 42.6,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+52.8,
+39.6,
+58.8,
+45.6
+]
+},
+{
+"ref": "SW31",
+"board": "lid",
+"value": "HELLO",
+"fp": "SW_Wuerth_430182050816",
+"x": -49.6,
+"y": 30.2,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+-52.6,
+27.2,
+-46.6,
+33.2
+]
+},
+{
+"ref": "SW32",
+"board": "lid",
+"value": "HELLO",
+"fp": "SW_Wuerth_430182050816",
+"x": -24.8,
+"y": 30.2,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+-27.8,
+27.2,
+-21.8,
+33.2
+]
+},
+{
+"ref": "SW33",
+"board": "lid",
+"value": "SPACE",
+"fp": "SW_Wuerth_430182050816",
+"x": 7.44,
+"y": 30.2,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+4.44,
+27.2,
+10.44,
+33.2
+]
+},
+{
+"ref": "SW34",
+"board": "lid",
+"value": "SPACE",
+"fp": "SW_Wuerth_430182050816",
+"x": 42.16,
+"y": 30.2,
+"rot": 0.0,
+"height": 5.0,
+"body": [
+39.16,
+27.2,
+45.16,
+33.2
+]
+},
+{
+"ref": "SW35",
+"board": "back",
+"value": "BIRTH",
+"fp": "SW_SPST_TL3342",
+"x": 4.0,
+"y": 36.0,
+"rot": 0.0,
+"height": 2.5,
+"body": [
+0.8,
+33.4,
+7.2,
+38.6
+]
+},
+{
+"ref": "TP1",
+"board": "front",
+"value": "BOOT",
+"fp": "Pad_2mm",
+"x": 41.2,
+"y": 95.6,
+"rot": 0.0,
+"height": 0
+},
+{
+"ref": "TP2",
+"board": "front",
+"value": "GND",
+"fp": "Pad_2mm",
+"x": 46.1,
+"y": 95.6,
+"rot": 0.0,
+"height": 0
+},
+{
+"ref": "TP3",
+"board": "front",
+"value": "EN",
+"fp": "Pad_2mm",
+"x": 50.6,
+"y": 95.6,
+"rot": 0.0,
+"height": 0
+},
+{
+"ref": "TP4",
+"board": "front",
+"value": "UART_TX",
+"fp": "Pad_1.4mm",
+"x": 41.0,
+"y": 98.7,
+"rot": 0.0,
+"height": 0
+},
+{
+"ref": "TP5",
+"board": "front",
+"value": "UART_RX",
+"fp": "Pad_1.4mm",
+"x": 44.5,
+"y": 98.7,
+"rot": 0.0,
+"height": 0
+},
+{
+"ref": "TP6",
+"board": "front",
+"value": "5V",
+"fp": "Pad_1.4mm",
+"x": 48.0,
+"y": 98.7,
+"rot": 0.0,
+"height": 0
+},
+{
+"ref": "TP7",
+"board": "front",
+"value": "3V3",
+"fp": "Pad_1.4mm",
+"x": 51.5,
+"y": 98.7,
+"rot": 0.0,
+"height": 0
+},
+{
+"ref": "U1",
+"board": "front",
+"value": "ESP32-S3-WROOM-1-N16R8",
+"fp": "ESP32-S3-WROOM-1_no_radio",
+"x": 24.0,
+"y": 77.0,
+"rot": 0.0,
+"height": 3.2,
+"body": [
+15.0,
+64.25,
+33.0,
+89.75
+]
+},
+{
+"ref": "U2",
+"board": "front",
+"value": "W25Q128JVSIQ",
+"fp": "SOIC-8_5.23x5.23mm_P1.27mm",
+"x": 7.6,
+"y": 76.5,
+"rot": 0.0,
+"height": 2.16,
+"body": [
+4.98,
+73.89,
+10.22,
+79.12
+]
+},
+{
+"ref": "U3",
+"board": "front",
+"value": "MAX98357AETE+T",
+"fp": "TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm",
+"x": 57.0,
+"y": 56.0,
+"rot": 0.0,
+"height": 0.8,
+"body": [
+55.5,
+54.5,
+58.5,
+57.5
+]
+},
+{
+"ref": "U4",
+"board": "front",
+"value": "AH1912-W-7",
+"fp": "SOT-23",
+"x": 64.0,
+"y": 95.5,
+"rot": 0.0,
+"height": 1.12,
+"body": [
+63.35,
+94.05,
+64.65,
+96.95
+]
+},
+{
+"ref": "U5",
+"board": "voice",
+"value": "IS31FL3731-QFLS2-TR",
+"fp": "QFN-28-1EP_4x4mm_P0.4mm_EP2.3x2.3mm",
+"x": 22.0,
+"y": 54.0,
+"rot": 90.0,
+"height": 0.8,
+"body": [
+20.0,
+52.0,
+24.0,
+56.0
+]
+},
+{
+"ref": "U6",
+"board": "lid",
+"value": "TCA9555PWR",
+"fp": "TSSOP-24_4.4x7.8mm_P0.65mm",
+"x": -34.0,
+"y": 85.5,
+"rot": 90.0,
+"height": 1.2,
+"body": [
+-37.9,
+83.3,
+-30.1,
+87.7
+]
+},
+{
+"ref": "U7",
+"board": "lid",
+"value": "TCA9555PWR",
+"fp": "TSSOP-24_4.4x7.8mm_P0.65mm",
+"x": 34.0,
+"y": 85.5,
+"rot": 90.0,
+"height": 1.2,
+"body": [
+30.1,
+83.3,
+37.9,
+87.7
+]
+},
+{
+"ref": "U8",
+"board": "back",
+"value": "AP2112K-3.3",
+"fp": "SOT-23-5",
+"x": -45.6,
+"y": 58.4,
+"rot": 0.0,
+"height": 1.45,
+"body": [
+-46.4,
+56.95,
+-44.8,
+59.85
+]
+},
+{
+"ref": "U9",
+"board": "back",
+"value": "USBLC6-2SC6",
+"fp": "SOT-23-6",
+"x": -44.0,
+"y": 48.0,
+"rot": 90.0,
+"height": 1.45,
+"body": [
+-45.45,
+47.2,
+-42.55,
+48.8
+]
+}
+]

@@ -1,0 +1,575 @@
+diff -ruN esp32-xnu/crates/vmapple-machine/src/compressed_ram.rs new/crates/vmapple-machine/src/compressed_ram.rs
+--- esp32-xnu/crates/vmapple-machine/src/compressed_ram.rs	2026-12-27 22:53:21.473106960 +0000
++++ new/crates/vmapple-machine/src/compressed_ram.rs	2026-12-27 22:58:13.805548234 +0000
+@@ -27,6 +27,9 @@
+ const STATE_ZERO: u16 = 0xFFFE;
+ const STATE_FLASH: u16 = 0xFFFD;
+ const STATE_COMP_BASE: u16 = 0x8000;
++/// `0x4000..=0x7FFF`: the page still lies LZ4-compressed in the hibernation image.
++const STATE_SNAP_BASE: u16 = 0x4000;
++const SNAP_INDEX: u16 = 0x3FFF;
+ const NONE_SLOT: u16 = u16::MAX;
+ 
+ #[derive(Clone, Copy)]
+@@ -50,6 +53,38 @@
+     }
+ }
+ 
++/// A place that keeps a hibernation image: the second NOR flash on the board, a `Vec` on a PC.
++/// `write` may only be called on erased bytes; the implementation erases ahead by itself.
++pub trait SnapStore {
++    fn read(&mut self, off: u32, dst: &mut [u8]) -> Result<(), ()>;
++    fn write(&mut self, off: u32, src: &[u8]) -> Result<(), ()>;
++}
++
++/// Offsets inside one hibernation slot (see `hibernate.rs` for the header).
++pub const SNAP_MAP_OFF: u32 = 0x1000; // MAX_GUEST_PAGES x u16
++pub const SNAP_ENT_OFF: u32 = 0x4000; // up to 2048 x 16 bytes
++pub const SNAP_MAX_ENTRIES: usize = 2048;
++pub const SNAP_DATA_OFF: u32 = 0x1_0000;
++
++/// What `export_pages` wrote.
++#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
++pub struct SnapStats {
++    pub entries: u32,
++    pub data_end: u32,
++    pub map_hash: u64,
++    pub ent_hash: u64,
++    pub zero_pages: u32,
++    pub flash_pages: u32,
++}
++
++fn fnv64(mut h: u64, b: &[u8]) -> u64 {
++    for &x in b {
++        h = (h ^ x as u64).wrapping_mul(0x0000_0100_0000_01B3);
++    }
++    h
++}
++pub(crate) const FNV64_INIT: u64 = 0xCBF2_9CE4_8422_2325;
++
+ /// Zero-initializable metadata (~31 KiB) separated so ESP32-S3 can place it
+ /// directly in `.bss` (`static mut`) with zero internal heap or stack pressure.
+ pub struct CompressedMeta {
+@@ -93,6 +128,8 @@
+     ro_ranges: &'a [(u64, u64)],
+     psram_pool: &'a mut [u8],
+     meta: &'a mut CompressedMeta,
++    snap: Option<&'a mut dyn SnapStore>,
++    pub reload_snap: u32,
+     arena_base: usize,
+     arena_cap: usize,
+     arena_bump: usize,
+@@ -158,6 +195,8 @@
+             ro_ranges,
+             psram_pool,
+             meta,
++            snap: None,
++            reload_snap: 0,
+             arena_base,
+             arena_cap,
+             arena_bump: 0,
+@@ -497,6 +536,156 @@
+         Ok(slot)
+     }
+ 
++    /// First touch of a page after waking: fetch it from the hibernation image and verify it.
++    fn reload_snap_page(&mut self, page_idx: usize, ent: usize, fault_pa: u64) -> Result<u16, MemFault> {
++        let slot = self.acquire_hot_slot(fault_pa)?;
++        let bad = |got| MemFault::DecompressCorrupt { pa: fault_pa, expected: 0, got };
++        let store = self.snap.as_mut().ok_or(bad(1))?;
++        let mut e = [0u8; 16];
++        store.read(SNAP_ENT_OFF + (ent as u32) * 16, &mut e).map_err(|_| bad(2))?;
++        let checksum = u64::from_le_bytes(e[0..8].try_into().unwrap());
++        let off = u32::from_le_bytes(e[8..12].try_into().unwrap());
++        let page = u16::from_le_bytes(e[12..14].try_into().unwrap()) as usize;
++        let len = u16::from_le_bytes(e[14..16].try_into().unwrap()) as usize;
++        if page != page_idx || len == 0 || len > PAGE_SIZE {
++            return Err(bad(3));
++        }
++        let dst_start = (slot as usize) * PAGE_SIZE;
++        if len == PAGE_SIZE {
++            store
++                .read(off, &mut self.psram_pool[dst_start..dst_start + PAGE_SIZE])
++                .map_err(|_| bad(4))?;
++        } else {
++            let (low, scratch) = self.psram_pool.split_at_mut(self.scratch_off);
++            store.read(off, &mut scratch[..len]).map_err(|_| bad(4))?;
++            let n = lz4::decompress_block(&scratch[..len], &mut low[dst_start..dst_start + PAGE_SIZE])
++                .map_err(|_| bad(5))?;
++            if n != PAGE_SIZE {
++                return Err(bad(6));
++            }
++        }
++        let got = lz4::page_hash64(&self.psram_pool[dst_start..dst_start + PAGE_SIZE]);
++        if got != checksum {
++            return Err(MemFault::DecompressCorrupt { pa: fault_pa, expected: checksum, got });
++        }
++        self.reload_snap += 1;
++        self.reloads_total += 1;
++        self.meta.page_slot[page_idx] = slot;
++        self.meta.hot_page[slot as usize] = page_idx as u16;
++        self.push_front(slot);
++        self.update_peaks();
++        Ok(slot)
++    }
++
++    /// Write every page that is neither untouched, all zero nor equal to the kernel image.
++    /// Does not change the running machine: pages, LRU order and counters stay as they are.
++    pub fn export_pages(&mut self, out: &mut dyn SnapStore) -> Result<SnapStats, ()> {
++        let pages = (self.ram_size as usize).div_ceil(PAGE_SIZE);
++        let mut st = SnapStats { data_end: SNAP_DATA_OFF, map_hash: FNV64_INIT, ent_hash: FNV64_INIT, ..Default::default() };
++        let mut buf = [0xFFu8; 256];
++        let mut fill = 0usize;
++        let mut map_off = SNAP_MAP_OFF;
++        for page in 0..pages {
++            let cur = self.meta.page_slot[page];
++            let mut code = cur;
++            let mut stored: Option<(u64, usize)> = None; // checksum, len; bytes are in scratch or below
++            let mut raw_from: Option<usize> = None;
++            if cur < self.hot_cap {
++                let src = (cur as usize) * PAGE_SIZE;
++                let whole = &self.psram_pool[src..src + PAGE_SIZE];
++                if lz4::is_all_zero(whole) {
++                    code = STATE_ZERO;
++                } else if self.page_matches_flash(page, whole) {
++                    code = STATE_FLASH;
++                } else {
++                    let sum = lz4::page_hash64(whole);
++                    let (before, scratch) = self.psram_pool.split_at_mut(self.scratch_off);
++                    match lz4::compress_block(&before[src..src + PAGE_SIZE], &mut scratch[..PAGE_SIZE], &mut self.meta.lz4_hash) {
++                        Some(n) if n < PAGE_SIZE => stored = Some((sum, n)),
++                        _ => {
++                            stored = Some((sum, PAGE_SIZE));
++                            raw_from = Some(src);
++                        }
++                    }
++                }
++            } else if cur >= STATE_COMP_BASE && cur < STATE_FLASH {
++                let e = self.meta.comp_entries[(cur & 0x7FFF) as usize];
++                stored = Some((e.checksum, e.len as usize));
++                raw_from = Some(self.arena_base + e.offset as usize);
++            } else if (STATE_SNAP_BASE..STATE_COMP_BASE).contains(&cur) {
++                let store = self.snap.as_mut().ok_or(())?;
++                let mut e = [0u8; 16];
++                store.read(SNAP_ENT_OFF + ((cur & SNAP_INDEX) as u32) * 16, &mut e)?;
++                let len = u16::from_le_bytes(e[14..16].try_into().unwrap()) as usize;
++                let off = u32::from_le_bytes(e[8..12].try_into().unwrap());
++                store.read(off, &mut self.psram_pool[self.scratch_off..self.scratch_off + len])?;
++                stored = Some((u64::from_le_bytes(e[0..8].try_into().unwrap()), len));
++            }
++            if let Some((sum, len)) = stored {
++                if st.entries as usize >= SNAP_MAX_ENTRIES {
++                    return Err(());
++                }
++                let from = raw_from.unwrap_or(self.scratch_off);
++                out.write(st.data_end, &self.psram_pool[from..from + len])?;
++                let mut e = [0u8; 16];
++                e[0..8].copy_from_slice(&sum.to_le_bytes());
++                e[8..12].copy_from_slice(&st.data_end.to_le_bytes());
++                e[12..14].copy_from_slice(&(page as u16).to_le_bytes());
++                e[14..16].copy_from_slice(&(len as u16).to_le_bytes());
++                out.write(SNAP_ENT_OFF + st.entries * 16, &e)?;
++                st.ent_hash = fnv64(st.ent_hash, &e);
++                code = STATE_SNAP_BASE | st.entries as u16;
++                st.entries += 1;
++                st.data_end += len as u32;
++            }
++            match code {
++                STATE_ZERO => st.zero_pages += 1,
++                STATE_FLASH => st.flash_pages += 1,
++                _ => {}
++            }
++            buf[fill..fill + 2].copy_from_slice(&code.to_le_bytes());
++            fill += 2;
++            if fill == buf.len() || page + 1 == pages {
++                out.write(map_off, &buf[..fill])?;
++                st.map_hash = fnv64(st.map_hash, &buf[..fill]);
++                map_off += fill as u32;
++                fill = 0;
++            }
++        }
++        Ok(st)
++    }
++
++    /// Point a fresh machine at a hibernation image. No page is read yet.
++    pub fn attach_snap(&mut self, store: &'a mut dyn SnapStore, st: &SnapStats) -> Result<(), ()> {
++        let pages = (self.ram_size as usize).div_ceil(PAGE_SIZE);
++        let mut h = FNV64_INIT;
++        let mut buf = [0u8; 256];
++        let mut page = 0usize;
++        while page < pages {
++            let n = ((pages - page) * 2).min(buf.len());
++            store.read(SNAP_MAP_OFF + (page as u32) * 2, &mut buf[..n])?;
++            h = fnv64(h, &buf[..n]);
++            for c in buf[..n].chunks_exact(2) {
++                self.meta.page_slot[page] = u16::from_le_bytes([c[0], c[1]]);
++                page += 1;
++            }
++        }
++        if h != st.map_hash {
++            return Err(());
++        }
++        let mut h = FNV64_INIT;
++        for i in 0..st.entries {
++            let mut e = [0u8; 16];
++            store.read(SNAP_ENT_OFF + i * 16, &mut e)?;
++            h = fnv64(h, &e);
++        }
++        if h != st.ent_hash {
++            return Err(());
++        }
++        self.snap = Some(store);
++        Ok(())
++    }
++
+     #[inline]
+     fn ensure_writable_slot(&mut self, page_idx: usize, fault_pa: u64) -> Result<u16, MemFault> {
+         let cur = self.meta.page_slot[page_idx];
+@@ -540,6 +729,9 @@
+             self.update_peaks();
+             return Ok(slot);
+         }
++        if cur < STATE_COMP_BASE {
++            return self.reload_snap_page(page_idx, (cur & SNAP_INDEX) as usize, fault_pa);
++        }
+         let comp_idx = (cur & 0x7FFF) as usize;
+         self.reload_compressed(page_idx, comp_idx, fault_pa)
+     }
+@@ -582,8 +774,11 @@
+             }
+             return Ok(());
+         }
+-        let comp_idx = (cur & 0x7FFF) as usize;
+-        let slot = self.reload_compressed(page_idx, comp_idx, pa)?;
++        let slot = if cur < STATE_COMP_BASE {
++            self.reload_snap_page(page_idx, (cur & SNAP_INDEX) as usize, pa)?
++        } else {
++            self.reload_compressed(page_idx, (cur & 0x7FFF) as usize, pa)?
++        };
+         let src_off = (slot as usize) * PAGE_SIZE + page_off;
+         out.copy_from_slice(&self.psram_pool[src_off..src_off + len]);
+         Ok(())
+diff -ruN esp32-xnu/crates/vmapple-machine/src/hibernate.rs new/crates/vmapple-machine/src/hibernate.rs
+--- esp32-xnu/crates/vmapple-machine/src/hibernate.rs	1970-01-01 00:00:00.000000000 +0000
++++ new/crates/vmapple-machine/src/hibernate.rs	2026-12-27 22:59:13.596787496 +0000
+@@ -0,0 +1,274 @@
++//! Hibernation of the whole emulated machine (`#![no_std]`, no allocation).
++//!
++//! Copyright (c) 2026 haruka_apps. MIT License.
++//!
++//! The board boots the kernel once, for real.  At the instant its own name has been computed
++//! as sound, everything the guest can observe is written to a second NOR flash:
++//! CPU registers, system registers, SIMD registers, the virtual clock, UART, GIC and every
++//! guest page that differs from both "all zero" and the kernel image in flash.
++//! Waking attaches that image and continues at the very next instruction; pages are fetched
++//! only when they are touched.
++//!
++//! Slot layout (offsets from the start of the slot):
++//!   0x00000  header, 256 bytes, written LAST (its magic is the commit mark)
++//!   0x00100  machine state, STATE_LEN bytes
++//!   0x01000  page map, 4096 x u16
++//!   0x04000  page entries, 16 bytes each (hash u64, offset u32, guest page u16, length u16)
++//!   0x10000  page data, LZ4 blocks (length 16384 = stored as is)
++
++use aarch64_core::{Cpu, VirtualTimer};
++
++use crate::compressed_ram::{CompressedSparseRam, SnapStats, SnapStore, FNV64_INIT};
++use crate::pl011::{AudioDoorbell, AudioStart, Pl011, Pl011Sink};
++use crate::VmAppleBus;
++
++pub const MAGIC: u64 = u64::from_le_bytes(*b"HIBERN01");
++pub const STATE_OFF: u32 = 0x100;
++pub const STATE_LEN: usize = 0x0E00;
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub enum HibError {
++    Empty,
++    OtherKernel,
++    Damaged,
++    Store,
++    TooBig,
++}
++
++/// Values the caller keeps next to the machine (main loop of the firmware / PC tool).
++#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
++pub struct Extra {
++    pub insns: u64,
++    pub last_el0_ttbr0: u64,
++    /// Which kernel image this belongs to: FNV-1a 64 of the flash image, computed by the PC tool.
++    pub image_id: u64,
++}
++
++struct Out<'b> {
++    b: &'b mut [u8],
++    n: usize,
++}
++struct In<'b> {
++    b: &'b [u8],
++    n: usize,
++}
++
++/// One list of fields, used for both directions, so that saving and loading cannot drift apart.
++trait Io {
++    fn u64(&mut self, v: &mut u64);
++    fn u32(&mut self, v: &mut u32) {
++        let mut x = *v as u64;
++        self.u64(&mut x);
++        *v = x as u32;
++    }
++    fn u8(&mut self, v: &mut u8) {
++        let mut x = *v as u64;
++        self.u64(&mut x);
++        *v = x as u8;
++    }
++    fn bool(&mut self, v: &mut bool) {
++        let mut x = *v as u64;
++        self.u64(&mut x);
++        *v = x != 0;
++    }
++    fn usize(&mut self, v: &mut usize) {
++        let mut x = *v as u64;
++        self.u64(&mut x);
++        *v = x as usize;
++    }
++    fn bytes(&mut self, v: &mut [u8]);
++}
++impl Io for Out<'_> {
++    fn u64(&mut self, v: &mut u64) {
++        self.b[self.n..self.n + 8].copy_from_slice(&v.to_le_bytes());
++        self.n += 8;
++    }
++    fn bytes(&mut self, v: &mut [u8]) {
++        self.b[self.n..self.n + v.len()].copy_from_slice(v);
++        self.n += v.len();
++    }
++}
++impl Io for In<'_> {
++    fn u64(&mut self, v: &mut u64) {
++        *v = u64::from_le_bytes(self.b[self.n..self.n + 8].try_into().unwrap());
++        self.n += 8;
++    }
++    fn bytes(&mut self, v: &mut [u8]) {
++        let k = v.len();
++        v.copy_from_slice(&self.b[self.n..self.n + k]);
++        self.n += k;
++    }
++}
++
++macro_rules! each {
++    ($io:ident, $m:ident, $base:expr, $($f:ident),+ $(,)?) => { $( $io.$m(&mut $base.$f); )+ };
++}
++
++fn cpu_io(io: &mut impl Io, c: &mut Cpu) {
++    for r in c.x.iter_mut() {
++        io.u64(r);
++    }
++    each!(io, u64, c, sp, pc, sp_el0, sp_el1, insns, last_mem_va);
++    io.u32(&mut c.nzcv);
++    each!(io, u8, c, el, sp_sel);
++    let mut has = c.exclusive_addr.is_some();
++    let mut adr = c.exclusive_addr.unwrap_or(0);
++    io.bool(&mut has);
++    io.u64(&mut adr);
++    c.exclusive_addr = if has { Some(adr) } else { None };
++    each!(io, bool, c, last_mem_is_write, last_mem_is_cm);
++    for q in c.v.iter_mut() {
++        io.u64(&mut q[0]);
++        io.u64(&mut q[1]);
++    }
++    each!(
++        io, u64, c.sys, sctlr_el1, tcr_el1, ttbr0_el1, ttbr1_el1, mair_el1, vbar_el1, cpacr_el1,
++        contextidr_el1, tpidr_el0, tpidrro_el0, tpidr_el1, daif, pan, uao, dit, ssbs, allint,
++        elr_el1, spsr_el1, esr_el1, far_el1, fpcr, fpsr, midr_el1, mpidr_el1, id_aa64pfr0_el1,
++        id_aa64pfr1_el1, id_aa64pfr2_el1, id_aa64zfr0_el1, id_aa64dfr0_el1, id_aa64isar0_el1,
++        id_aa64isar1_el1, id_aa64isar2_el1, id_aa64mmfr0_el1, id_aa64mmfr1_el1, id_aa64mmfr2_el1,
++        clidr_el1, csselr_el1, ccsidr_l1d, ccsidr_l1i, ccsidr_l2, dczid_el0, ctr_el0, mdscr_el1,
++        oslar_el1, cntfrq_el0, cntkctl_el1, cntv_ctl_el0, cntv_tval_el0, cntv_cval_el0,
++        cntp_ctl_el0, cntp_tval_el0, cntp_cval_el0, icc_sre_el1, icc_ctlr_el1, icc_pmr_el1,
++        icc_bpr0_el1, icc_bpr1_el1, icc_igrpen0_el1, icc_igrpen1_el1, par_el1,
++    );
++    io.bool(&mut c.sys.gic_ppi27_active);
++    // The TLB is deliberately not stored: waking starts with an empty one, which is always legal.
++}
++
++fn uart_io(io: &mut impl Io, u: &mut Pl011) {
++    each!(io, u32, u, cr, lcr_h, ibrd, fbrd, imsc, prompt_count, audio_events);
++    each!(io, usize, u, rx_head, rx_tail, rx_count, line_len, banner_len, vm_page_len, bsd_copy_len, hello_len, osc_len);
++    each!(io, u64, u, rx_popped, tx_bytes);
++    each!(io, bool, u, banner_seen, vm_page_seen, bsd_copy_seen, hello_seen);
++    io.u8(&mut u.osc_state);
++    io.bytes(&mut u.rx_buf);
++    io.bytes(&mut u.line_buf);
++    io.bytes(&mut u.banner_buf);
++    io.bytes(&mut u.vm_page_buf);
++    io.bytes(&mut u.bsd_copy_buf);
++    io.bytes(&mut u.hello_buf);
++    io.bytes(&mut u.osc_buf);
++    let mut a = u.pending_audio.unwrap_or(AudioDoorbell { va: 0, samples: 0, fnv32: 0 });
++    let mut has = u.pending_audio.is_some();
++    io.bool(&mut has);
++    io.u64(&mut a.va);
++    io.u32(&mut a.samples);
++    io.u32(&mut a.fnv32);
++    u.pending_audio = if has { Some(a) } else { None };
++    let mut s = u.pending_audio_start.unwrap_or(AudioStart { buf_va: 0, len_va: 0, total_samples: 0 });
++    let mut has = u.pending_audio_start.is_some();
++    io.bool(&mut has);
++    io.u64(&mut s.buf_va);
++    io.u64(&mut s.len_va);
++    io.u32(&mut s.total_samples);
++    u.pending_audio_start = if has { Some(s) } else { None };
++}
++
++fn machine_io<S: Pl011Sink>(
++    io: &mut impl Io,
++    cpu: &mut Cpu,
++    bus: &mut VmAppleBus<CompressedSparseRam<'_>, S>,
++    timer: &mut VirtualTimer,
++    ex: &mut Extra,
++) {
++    cpu_io(io, cpu);
++    uart_io(io, &mut bus.uart);
++    each!(io, u32, bus.gic, gicd_ctlr, gicr_waker, gicr_igroupr0, gicr_isenabler0);
++    each!(io, u64, bus, io_reads, io_writes);
++    each!(io, u64, timer, scale_num, scale_den, offset);
++    each!(io, u64, ex, insns, last_el0_ttbr0);
++}
++
++fn fnv64(b: &[u8]) -> u64 {
++    let mut h = FNV64_INIT;
++    for &x in b {
++        h = (h ^ x as u64).wrapping_mul(0x0000_0100_0000_01B3);
++    }
++    h
++}
++
++/// Save the machine between two instructions.  The machine itself is left as it was.
++/// `out` must be erased beforehand (at most `0x1_0000 + 8 MiB`).
++pub fn save<S: Pl011Sink>(
++    cpu: &mut Cpu,
++    bus: &mut VmAppleBus<CompressedSparseRam<'_>, S>,
++    timer: &mut VirtualTimer,
++    ex: Extra,
++    out: &mut dyn SnapStore,
++) -> Result<SnapStats, HibError> {
++    let st = bus.ram.export_pages(out).map_err(|_| HibError::TooBig)?;
++    let mut buf = [0u8; STATE_LEN];
++    let mut ex2 = ex;
++    let mut o = Out { b: &mut buf, n: 0 };
++    machine_io(&mut o, cpu, bus, timer, &mut ex2);
++    let state_hash = fnv64(&buf);
++    out.write(STATE_OFF, &buf).map_err(|_| HibError::Store)?;
++
++    let mut h = [0u8; 80];
++    let words = [
++        MAGIC,
++        ex.image_id,
++        state_hash,
++        st.map_hash,
++        st.ent_hash,
++        ((st.data_end as u64) << 32) | st.entries as u64,
++        ((st.flash_pages as u64) << 32) | st.zero_pages as u64,
++        ex.insns,
++        cpu.reg_checksum(),
++    ];
++    for (i, w) in words.iter().enumerate() {
++        h[i * 8..i * 8 + 8].copy_from_slice(&w.to_le_bytes());
++    }
++    let sum = fnv64(&h[..72]);
++    h[72..80].copy_from_slice(&sum.to_le_bytes());
++    // Everything after the magic first, the magic last: a power cut leaves "Empty".
++    out.write(8, &h[8..]).map_err(|_| HibError::Store)?;
++    out.write(0, &h[..8]).map_err(|_| HibError::Store)?;
++    Ok(st)
++}
++
++/// Continue a saved machine.  `cpu`, `bus` and `timer` must be freshly created.
++pub fn wake<'a, S: Pl011Sink>(
++    cpu: &mut Cpu,
++    bus: &mut VmAppleBus<CompressedSparseRam<'a>, S>,
++    timer: &mut VirtualTimer,
++    image_id: u64,
++    store: &'a mut dyn SnapStore,
++) -> Result<(Extra, SnapStats), HibError> {
++    let mut h = [0u8; 80];
++    store.read(0, &mut h).map_err(|_| HibError::Store)?;
++    let w = |i: usize| u64::from_le_bytes(h[i * 8..i * 8 + 8].try_into().unwrap());
++    if w(0) != MAGIC {
++        return Err(HibError::Empty);
++    }
++    if fnv64(&h[..72]) != w(9) {
++        return Err(HibError::Damaged);
++    }
++    if w(1) != image_id {
++        return Err(HibError::OtherKernel);
++    }
++    let st = SnapStats {
++        entries: w(5) as u32,
++        data_end: (w(5) >> 32) as u32,
++        map_hash: w(3),
++        ent_hash: w(4),
++        zero_pages: w(6) as u32,
++        flash_pages: (w(6) >> 32) as u32,
++    };
++    let mut buf = [0u8; STATE_LEN];
++    store.read(STATE_OFF, &mut buf).map_err(|_| HibError::Store)?;
++    if fnv64(&buf) != w(2) {
++        return Err(HibError::Damaged);
++    }
++    let mut ex = Extra::default();
++    let mut i = In { b: &buf, n: 0 };
++    machine_io(&mut i, cpu, bus, timer, &mut ex);
++    ex.image_id = image_id;
++    if ex.insns != w(7) || cpu.reg_checksum() != w(8) {
++        return Err(HibError::Damaged);
++    }
++    cpu.tlb.flush_all();
++    bus.ram.attach_snap(store, &st).map_err(|_| HibError::Damaged)?;
++    Ok((ex, st))
++}
+diff -ruN esp32-xnu/crates/vmapple-machine/src/lib.rs new/crates/vmapple-machine/src/lib.rs
+--- esp32-xnu/crates/vmapple-machine/src/lib.rs	2026-12-27 22:53:21.473278443 +0000
++++ new/crates/vmapple-machine/src/lib.rs	2026-12-27 22:58:13.806155193 +0000
+@@ -6,11 +6,12 @@
+ 
+ pub mod compressed_ram;
+ pub mod gicv3;
++pub mod hibernate;
+ pub mod lz4;
+ pub mod pl011;
+ pub mod sparse_ram;
+ 
+-pub use compressed_ram::{CompressedMeta, CompressedSparseRam};
++pub use compressed_ram::{CompressedMeta, CompressedSparseRam, SnapStats, SnapStore};
+ pub use sparse_ram::SparseBootRam;
+ 
+ use aarch64_core::{Bus, MemFault, SysRegs};
+diff -ruN esp32-xnu/crates/vmapple-machine/src/pl011.rs new/crates/vmapple-machine/src/pl011.rs
+--- esp32-xnu/crates/vmapple-machine/src/pl011.rs	2026-12-27 22:53:21.473278443 +0000
++++ new/crates/vmapple-machine/src/pl011.rs	2026-12-27 22:58:13.806022770 +0000
+@@ -10,7 +10,7 @@
+ const VM_PAGE_PREFIX: &[u8] = b"vm_page_bootstrap:";
+ const BSD_COPY_PREFIX: &[u8] = b"Copyright (c) 1982";
+ const HELLO_PREFIX: &[u8] = b"hello from haruka_apps";
+-const OSC_BUF_CAP: usize = 64;
++pub(crate) const OSC_BUF_CAP: usize = 64;
+ 
+ /// Audio DMA doorbell emitted over PL011 TX as:
+ /// `\x1b]A,<va_hex>,<nsamp_dec>,<fnv32_hex>\x07`.
+@@ -69,11 +69,11 @@
+     pub hello_seen: bool,
+     pub prompt_count: u32,
+     pub tx_bytes: u64,
+-    osc_state: u8, // 0=idle, 1=saw ESC, 2=inside OSC payload
+-    osc_buf: [u8; OSC_BUF_CAP],
+-    osc_len: usize,
+-    pending_audio: Option<AudioDoorbell>,
+-    pending_audio_start: Option<AudioStart>,
++    pub(crate) osc_state: u8, // 0=idle, 1=saw ESC, 2=inside OSC payload
++    pub(crate) osc_buf: [u8; OSC_BUF_CAP],
++    pub(crate) osc_len: usize,
++    pub(crate) pending_audio: Option<AudioDoorbell>,
++    pub(crate) pending_audio_start: Option<AudioStart>,
+     pub audio_events: u32,
+ }
+ 

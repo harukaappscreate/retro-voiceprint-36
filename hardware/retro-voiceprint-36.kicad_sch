@@ -1,0 +1,366 @@
+(kicad_sch
+  (version 20230121)
+  (generator eeschema)
+  (uuid "055665f0-fbb3-484e-8ef1-52125425b7b2")
+  (paper "A3")
+  (title_block
+    (title "RETRO VOICEPRINT 36")
+    (date "2026-12-28")
+    (rev "0.1")
+    (company "haruka_apps")
+    (comment 1 "Retro Board Jam 2026 entry - not built, not tested")
+    (comment 2 "License: MIT (c) 2026 haruka_apps"))
+  (lib_symbols)
+  (sheet
+    (at 150 60)
+    (size 120 60)
+    (fields_autoplaced)
+    (stroke
+      (width 0.3)
+      (type solid))
+    (fill
+      (color 236 226 255 1))
+    (uuid "e8cd8ad5-eb17-4f64-8d26-8110f5913f13")
+    (property "Sheetname" "Front"
+      (at 150 59.3 0)
+      (effects
+        (font
+          (size 2 2))
+        (justify left bottom)))
+    (property "Sheetfile" "retro-voiceprint-36-front.kicad_sch"
+      (at 150 120.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "retro-voiceprint-36"
+        (path "/055665f0-fbb3-484e-8ef1-52125425b7b2"
+          (page "2")))))
+  (sheet
+    (at 30 60)
+    (size 80 60)
+    (fields_autoplaced)
+    (stroke
+      (width 0.3)
+      (type solid))
+    (fill
+      (color 255 236 200 1))
+    (uuid "141ec2c0-e004-4dce-88d3-9be1ca37417a")
+    (property "Sheetname" "Voice"
+      (at 30 59.3 0)
+      (effects
+        (font
+          (size 2 2))
+        (justify left bottom)))
+    (property "Sheetfile" "retro-voiceprint-36-voice.kicad_sch"
+      (at 30 120.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "retro-voiceprint-36"
+        (path "/055665f0-fbb3-484e-8ef1-52125425b7b2"
+          (page "3")))))
+  (sheet
+    (at 310 60)
+    (size 80 44)
+    (fields_autoplaced)
+    (stroke
+      (width 0.3)
+      (type solid))
+    (fill
+      (color 222 236 255 1))
+    (uuid "2d2c309b-a082-4acb-80a5-0dd9001a6566")
+    (property "Sheetname" "Keys"
+      (at 310 59.3 0)
+      (effects
+        (font
+          (size 2 2))
+        (justify left bottom)))
+    (property "Sheetfile" "retro-voiceprint-36-keys.kicad_sch"
+      (at 310 104.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "retro-voiceprint-36"
+        (path "/055665f0-fbb3-484e-8ef1-52125425b7b2"
+          (page "4")))))
+  (sheet
+    (at 150 160)
+    (size 120 40)
+    (fields_autoplaced)
+    (stroke
+      (width 0.3)
+      (type solid))
+    (fill
+      (color 226 244 226 1))
+    (uuid "a700bc19-bafe-4860-84f8-5bd63f658226")
+    (property "Sheetname" "Back"
+      (at 150 159.3 0)
+      (effects
+        (font
+          (size 2 2))
+        (justify left bottom)))
+    (property "Sheetfile" "retro-voiceprint-36-back.kicad_sch"
+      (at 150 200.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "retro-voiceprint-36"
+        (path "/055665f0-fbb3-484e-8ef1-52125425b7b2"
+          (page "5")))))
+  (text "ESP32-S3-WROOM-1-N16R8. No radio is used"
+    (at 153 67.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "02b64af3-834e-43b8-bde3-462923ff94fd"))
+  (text "W25Q128: the state of the machine after its birth"
+    (at 153 72.7 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "ad69da42-d4ab-4c3d-a370-9f6a5849d265"))
+  (text "MAX98357A: 8 kHz I2S, 28 mm speaker, 6 dB (its smallest)"
+    (at 153 77.9 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "5390b919-013f-4a04-afa8-e3f5092ff825"))
+  (text "AH1912: is the lid open?"
+    (at 153 83.1 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "56beb2f0-6fcb-4e12-ae69-9c99919f118c"))
+  (text "BOOT and GND: two pads to touch, for writing"
+    (at 153 88.3 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "cc3e4bc1-3da0-4023-9e98-082b7a287b9e"))
+  (text "144 amber lamps, 1.4 mA each at most"
+    (at 33 67.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "42001225-016c-49f6-8d4e-114662505ca0"))
+  (text "IS31FL3731: 18 lines, 8 bits"
+    (at 33 72.7 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "c3908ccb-5588-421c-ace5-0beb7c199473"))
+  (text "NHD-2.8-240320AF: 240 x 320, SPI"
+    (at 33 77.9 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "9db0ace3-e067-4c3a-90a9-4aecc59b0ed9"))
+  (text "Light of the screen: 20 mA at most"
+    (at 33 83.1 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "cd185528-59b6-4202-a63d-83f465f0a759"))
+  (text "32 keys, 34 switches"
+    (at 313 67.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "2dc03a2f-3848-41c8-b703-c1587504ac66"))
+  (text "2 x TCA9555"
+    (at 313 72.7 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "14984501-1336-4174-a911-b24ef082144d"))
+  (text "5 wires: 3V3, GND, SDA, SCL, INT"
+    (at 313 77.9 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "30b0333d-189f-42a0-9557-56df5fc884fc"))
+  (text "USB-C, 5 V, fuse 1.1 A, SMF5.0A, USBLC6"
+    (at 153 167.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "f6869c94-0e69-4210-a855-fa89ad393cd4"))
+  (text "AP2112K: 3.3 V, 600 mA"
+    (at 153 172.7 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "7e05eddc-660a-44f6-bd9d-d5b80cde8d79"))
+  (text "Volume, and the button for a new birth"
+    (at 153 177.9 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "1971dd38-8f48-403e-8825-cfdef83822f9"))
+  (polyline
+    (pts
+      (xy 150 80)
+      (xy 110 80))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "1141838f-03b8-43a8-993d-5c12d4c7303d"))
+  (polyline
+    (pts
+      (xy 112.2511 78.9126)
+      (xy 110 80)
+      (xy 112.2511 81.0874))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "8d8ecb03-63f3-46b0-8e45-521c0a93400c"))
+  (polyline
+    (pts
+      (xy 147.7489 81.0874)
+      (xy 150 80)
+      (xy 147.7489 78.9126))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "af997b0b-ce19-472e-b529-a94460d383ce"))
+  (text "J5 = J6, 14 pins"
+    (at 113 79 0)
+    (effects
+      (font
+        (size 1.5 1.5))
+      (justify left bottom))
+    (uuid "3beb6b74-0702-4a75-9254-518a7dac8c08"))
+  (polyline
+    (pts
+      (xy 270 80)
+      (xy 310 80))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "5de47b04-015b-41ad-b6c5-447ed06e6bac"))
+  (polyline
+    (pts
+      (xy 307.7489 81.0874)
+      (xy 310 80)
+      (xy 307.7489 78.9126))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "2a00086b-59ba-40f5-9dc3-3868257ca29c"))
+  (polyline
+    (pts
+      (xy 272.2511 78.9126)
+      (xy 270 80)
+      (xy 272.2511 81.0874))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "538d3e17-3c5c-4b44-8e44-6dd87ada009d"))
+  (text "J1 = J3, flat cable"
+    (at 272 79 0)
+    (effects
+      (font
+        (size 1.5 1.5))
+      (justify left bottom))
+    (uuid "eeac12e8-4cc0-4698-9dc1-66019e2d505a"))
+  (polyline
+    (pts
+      (xy 210 160)
+      (xy 210 120))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "de9ece08-4fe5-40df-8799-0e98482f6c3d"))
+  (polyline
+    (pts
+      (xy 211.0874 122.2511)
+      (xy 210 120)
+      (xy 208.9126 122.2511))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "c189ccb8-be74-44a4-b8b0-e9a889f689ce"))
+  (polyline
+    (pts
+      (xy 208.9126 157.7489)
+      (xy 210 160)
+      (xy 211.0874 157.7489))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "4a1d371b-fffd-4033-b4de-8513db57960d"))
+  (text "J8 = J7, 8 wires"
+    (at 213 142 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "adc7b542-e5b7-4149-8525-de631073a8d2"))
+  (text "RETRO VOICEPRINT 36"
+    (at 35 30 0)
+    (effects
+      (font
+        (size 4 4) bold)
+      (justify left bottom))
+    (uuid "bba8744a-6b80-4925-917c-9042e4da4b73"))
+  (text "A small computer in a box of circuit boards. Open the lid and it tells you its name.  (rev 0.1, 2026-12-28)"
+    (at 35 37 0)
+    (effects
+      (font
+        (size 2 2))
+      (justify left bottom))
+    (uuid "56b7d524-90e8-408c-b4ed-6ccbddc00686"))
+  (text "Not built, not tested. No warranty. Not affiliated with Apple."
+    (at 35 216 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "082fa1ef-21e4-4c4a-a6f3-fd3e3b1654cf"))
+  (text "Four boards in one file. A net of another board carries a letter: _V = VOICE, _K = KEY, _B = BACK. No letter = FRONT. They meet in the connectors: pin n is wired to pin n."
+    (at 35 221.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "5af3c924-43c6-4804-b431-649e2106858c"))
+  (text "Nothing lights up or makes a sound by itself: R9, R10 and R11 hold screen light, amplifier and lamps off until the program is ready."
+    (at 35 227 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "1715daea-3e59-459f-b49d-80118753cf9f"))
+  (text "The lamps D1 to D144: each sits between two of the 18 lines, every ordered pair of lines of a matrix is used once (data/lamps.csv)."
+    (at 35 232.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "dc85702e-dc1a-4699-9ca4-64a1eed9f29f"))
+  (sheet_instances
+    (path "/"
+      (page "1"))))

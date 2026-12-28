@@ -1,0 +1,126 @@
+(footprint "Wuerth_68610614422_1x06_P1.0mm"
+  (version 20221018)
+  (generator pcbnew)
+  (layer "F.Cu")
+  (descr "Connector for a flat cable, 6 ways, 1 mm, contacts below, mouth towards +y (Wuerth 68610614422; same row as 68611214422 of the KiCad library)")
+  (attr smd)
+  (fp_text reference "REF**"
+    (at 0 -1.2)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp a1e32627-1975-4efd-af26-b374be2d4bfe))
+  (fp_text value "Wuerth_68610614422_1x06_P1.0mm"
+    (at 0 1.2)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp 2de92ef2-57ce-4327-ba7f-456e6014166e))
+  (pad "1" smd rect
+    (at -2.5 -1.35)
+    (size 0.6 2.2)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (tstamp 295fdab9-3847-4d0b-84d2-718ae91f29ed))
+  (pad "2" smd rect
+    (at -1.5 -1.35)
+    (size 0.6 2.2)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (tstamp 4b86a3ac-5046-4ecd-aa5d-a136bfde42d0))
+  (pad "3" smd rect
+    (at -0.5 -1.35)
+    (size 0.6 2.2)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (tstamp 6458fafa-5735-46ac-9a46-1563f196ff6b))
+  (pad "4" smd rect
+    (at 0.5 -1.35)
+    (size 0.6 2.2)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (tstamp bebd13c0-819d-4d42-8417-a88ef2ecc71d))
+  (pad "5" smd rect
+    (at 1.5 -1.35)
+    (size 0.6 2.2)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (tstamp 7c4c8c10-64f8-4fc2-8eb3-e51f0226fcdb))
+  (pad "6" smd rect
+    (at 2.5 -1.35)
+    (size 0.6 2.2)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (tstamp 622aebd4-26ce-4b1d-876b-21386ce2892b))
+  (pad "MP" smd rect
+    (at -5.15 1.15)
+    (size 1.7 2.6)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (tstamp 8e3415a0-8f37-4e0b-b2c6-386515ed9de5))
+  (pad "MP" smd rect
+    (at 5.15 1.15)
+    (size 1.7 2.6)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (tstamp 994ced6f-bb70-48b0-8f04-e7d7b9f5a49e))
+  (fp_line
+    (start -6.5 -1.35)
+    (end 6.5 -1.35)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab")
+    (tstamp 2b37f7e6-2df4-42db-8728-cc8d5379955c))
+  (fp_line
+    (start 6.5 -1.35)
+    (end 6.5 4.25)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab")
+    (tstamp dc4620ab-b85b-4919-b679-656275360c7d))
+  (fp_line
+    (start 6.5 4.25)
+    (end -6.5 4.25)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab")
+    (tstamp c811ad31-e2f4-457d-b106-3491366fcd3c))
+  (fp_line
+    (start -6.5 4.25)
+    (end -6.5 -1.35)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab")
+    (tstamp b6b8b607-56d4-4df0-9e27-0210fa51e52e))
+  (fp_line
+    (start -7 -2.95)
+    (end 7 -2.95)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd")
+    (tstamp 100f5f76-8d70-4442-922e-b49b254fe05d))
+  (fp_line
+    (start 7 -2.95)
+    (end 7 4.75)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd")
+    (tstamp 9a65c5a1-e543-43bb-8869-c5692764a950))
+  (fp_line
+    (start 7 4.75)
+    (end -7 4.75)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd")
+    (tstamp a18111cd-6a1e-41da-b796-e1519710f233))
+  (fp_line
+    (start -7 4.75)
+    (end -7 -2.95)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (layer "F.CrtYd")
+    (tstamp 658bdf84-c646-4349-9432-4953db0b3c50)))

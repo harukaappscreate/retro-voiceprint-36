@@ -1,0 +1,28 @@
+(footprint "Slot_11"
+  (version 20221018)
+  (generator pcbnew)
+  (layer "F.Cu")
+  (descr "Plated slot 12.3 x 1.9 mm for a tab of 11 mm, gold on both sides")
+  (attr board_only exclude_from_pos_files exclude_from_bom)
+  (fp_text reference "REF**"
+    (at 0 -1.2)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp d15f8773-0447-4e58-b9a1-77650f6d0299))
+  (fp_text value "Slot_11"
+    (at 0 1.2)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp 2aec84d7-42e4-4424-abb7-8d0d397f3f9c))
+  (pad "1" thru_hole oval
+    (at 0 0)
+    (size 14 3.6)
+    (drill oval 12.3 1.9)
+    (layers "*.Cu" "*.Mask")
+    (tstamp cb8e3d97-bb43-454f-8dac-ac49ec6e04a8)))

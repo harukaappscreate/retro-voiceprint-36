@@ -1,0 +1,27 @@
+pin,net,use
+GPIO0,BOOT_N,writing mode: hold to GND while USB is plugged in. Pull-up inside the chip
+GPIO1,LCD_RST,display: reset
+GPIO2,LCD_DC,display: command or data
+GPIO3,LCD_CS,"display: select. The chip reads this pin at the start, so no resistor outside"
+GPIO4,MEM_CS_N,birth memory: select. 10k to 3.3 V
+GPIO5,MEM_CLK,"birth memory: clock, 40 MHz"
+GPIO6,MEM_DI,birth memory: data to it
+GPIO7,MEM_DO,birth memory: data from it
+GPIO8,LID,lid sensor. Low = closed
+GPIO9,VOL,"volume knob, ADC1"
+GPIO10,BIRTH_N,"BIRTH button, low = pressed. 10k to 3.3 V"
+GPIO12,LAMP_EN,lamp driver SDB. 10k to GND: dark while the chip starts
+GPIO14,AMP_EN,amplifier SD_MODE. 10k to GND: silent while the chip starts
+GPIO19,USB_DM,USB D-
+GPIO20,USB_DP,USB D+
+GPIO21,I2S_DIN,sound: data
+GPIO38,KEY_INT_N,"a key has changed, low. 10k to 3.3 V"
+GPIO39,I2C_SCL,"I2C clock, 400 kHz. 4.7k to 3.3 V"
+GPIO40,I2C_SDA,I2C data. 4.7k to 3.3 V
+GPIO41,LCD_SCK,"display: clock, 40 MHz"
+GPIO42,LCD_MOSI,display: data
+GPIO45,LCD_BL,"light of the display, PWM above 20 kHz. 10k to GND: off while the chip starts"
+GPIO47,I2S_BCLK,sound: bit clock
+GPIO48,I2S_LRCLK,sound: left or right
+GPIO43,UART_TX,test pad only
+GPIO44,UART_RX,test pad only

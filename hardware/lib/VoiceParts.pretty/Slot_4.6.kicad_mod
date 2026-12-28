@@ -1,0 +1,28 @@
+(footprint "Slot_4.6"
+  (version 20221018)
+  (generator pcbnew)
+  (layer "F.Cu")
+  (descr "Plated slot 5.9 x 1.9 mm for a tab of 4.6 mm, gold on both sides")
+  (attr board_only exclude_from_pos_files exclude_from_bom)
+  (fp_text reference "REF**"
+    (at 0 -1.2)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp 9c231be6-41bd-48be-a1d3-1a791f7498f3))
+  (fp_text value "Slot_4.6"
+    (at 0 1.2)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp d9bb0956-d3f9-4890-98d4-70645aa50018))
+  (pad "1" thru_hole oval
+    (at 0 0)
+    (size 7.6 3.6)
+    (drill oval 5.9 1.9)
+    (layers "*.Cu" "*.Mask")
+    (tstamp f22be573-4010-4046-a426-61c41b773309)))

@@ -1,0 +1,9 @@
+[package]
+name = "aarch64-core"
+description = "Independently written no_std AArch64 EL1 interpreter for ESP32-S3 and PC verification"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["haruka_apps"]
+
+[dependencies]

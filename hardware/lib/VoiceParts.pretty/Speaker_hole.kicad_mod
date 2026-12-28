@@ -1,0 +1,28 @@
+(footprint "Speaker_hole"
+  (version 20221018)
+  (generator pcbnew)
+  (layer "F.Cu")
+  (descr "Hole of 1.4 mm for the sound, with a gold ring")
+  (attr board_only exclude_from_pos_files exclude_from_bom)
+  (fp_text reference "REF**"
+    (at 0 -1.2)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp a5bc869a-e6e2-4a2a-a5c5-b547a56e3d78))
+  (fp_text value "Speaker_hole"
+    (at 0 1.2)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 1 1)
+        (thickness 0.15)))
+    (tstamp 3953e317-7b1c-4583-9ad8-285e12ae74b2))
+  (pad "1" thru_hole circle
+    (at 0 0)
+    (size 2.1 2.1)
+    (drill 1.4)
+    (layers "*.Cu" "*.Mask")
+    (tstamp 5fec544a-f5ef-4748-b09a-b46766d554a4)))

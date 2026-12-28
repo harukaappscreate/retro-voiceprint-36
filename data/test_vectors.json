@@ -1,0 +1,109 @@
+{
+ "note": "8 kHz, 16 bit. samples and FNV-1a 32 of the little-endian bytes",
+ "hello": {
+  "samples": 21120,
+  "fnv32": "5a83f922"
+ },
+ "say": [
+  {
+   "text": "konnichiwa",
+   "samples": 7600,
+   "fnv32": "ee233cfa"
+  },
+  {
+   "text": "merii kurisumasu",
+   "samples": 11920,
+   "fnv32": "6b53ad7d"
+  },
+  {
+   "text": "ohayou",
+   "samples": 5360,
+   "fnv32": "e7f1eb7d"
+  },
+  {
+   "text": "arigatou",
+   "samples": 6400,
+   "fnv32": "8464cfe2"
+  },
+  {
+   "text": "watashi wa pasokon",
+   "samples": 12480,
+   "fnv32": "c243a7fd"
+  },
+  {
+   "text": "sayounara",
+   "samples": 7360,
+   "fnv32": "630b7704"
+  },
+  {
+   "text": "oyasuminasai",
+   "samples": 8640,
+   "fnv32": "af354b39"
+  },
+  {
+   "text": "haruka",
+   "samples": 5120,
+   "fnv32": "004237fd"
+  },
+  {
+   "text": "kitte",
+   "samples": 4800,
+   "fnv32": "19386573"
+  },
+  {
+   "text": "matcha",
+   "samples": 4720,
+   "fnv32": "49f3ece1"
+  },
+  {
+   "text": "tsukue",
+   "samples": 4880,
+   "fnv32": "89793f00"
+  },
+  {
+   "text": "shinbun",
+   "samples": 5200,
+   "fnv32": "535073e0"
+  },
+  {
+   "text": "ryokou",
+   "samples": 4640,
+   "fnv32": "99746345"
+  },
+  {
+   "text": "hyaku",
+   "samples": 4320,
+   "fnv32": "7ce34086"
+  },
+  {
+   "text": "a",
+   "samples": 1840,
+   "fnv32": "781688a1"
+  },
+  {
+   "text": "nn",
+   "samples": 1680,
+   "fnv32": "99437016"
+  },
+  {
+   "text": "zutto",
+   "samples": 4880,
+   "fnv32": "538593d3"
+  },
+  {
+   "text": "fuji san",
+   "samples": 6800,
+   "fnv32": "d1dd2ea5"
+  },
+  {
+   "text": "jazu",
+   "samples": 4320,
+   "fnv32": "0ef09249"
+  },
+  {
+   "text": "gyuunyuu",
+   "samples": 6000,
+   "fnv32": "96e0f2d7"
+  }
+ ]
+}

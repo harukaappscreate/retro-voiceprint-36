@@ -1,0 +1,8 @@
+[package]
+name = "hibernate-proof"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+[dependencies]
+aarch64-core = { path = "../crates/aarch64-core" }
+vmapple-machine = { path = "../crates/vmapple-machine" }
